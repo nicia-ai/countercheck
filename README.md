@@ -2,6 +2,8 @@
 
 <a href="https://countercheck.nicia.ai"><img src="docs/assets/countercheck-logo.png" alt="Countercheck — opposing logic brackets around a red square" width="540" /></a>
 
+Built by **[Nicia](https://nicia.ai/?utm_source=countercheck)** — the durable knowledge store for AI agents and teams.
+
 Countercheck combines a contradiction-detection API with a reproducible evaluation harness for decision models. The stateless API compares one caller-supplied claim with up to twenty
 caller-supplied texts. It reports pair-level contradictions, uncertainty, and the exact submitted
 text IDs it evaluated. It does not retain a customer corpus, retrieve evidence, choose which text is
