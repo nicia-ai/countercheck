@@ -2,34 +2,44 @@
 
 <a href="https://countercheck.nicia.ai"><img src="docs/assets/countercheck-logo.png" alt="Countercheck — opposing logic brackets around a red square" width="540" /></a>
 
-Built by **[Nicia](https://nicia.ai/?utm_source=countercheck)** — the durable knowledge store for AI agents and teams.
+**Reproducible benchmark of 20 hosted decision models on 1,568 contradiction pairs**, plus a stateless contradiction-detection API. Built by **[Nicia](https://nicia.ai/?utm_source=countercheck)**, the governed knowledge store for AI agents and teams.
 
-Countercheck combines a contradiction-detection API with a reproducible evaluation harness for decision models. The stateless API compares one caller-supplied claim with up to twenty
-caller-supplied texts. It reports pair-level contradictions, uncertainty, and the exact submitted
-text IDs it evaluated. It does not retain a customer corpus, retrieve evidence, choose which text is
-right, or decide whether a write should be admitted.
+> **Headline result (November 22, 2026):** **0 of 20 hosted decision models** pass all three quality gates together (≥95% contradiction precision, ≥90% recall, ≥85% clear-negative coverage), even with thresholds fitted per model (best validated recall caps at **69.8%** at 96.7% precision). Every number is verifiable offline from committed JSONL with no API keys or Countercheck account.
 
-**[Try Countercheck online →](https://countercheck.nicia.ai)** — compare statements in your browser, choose a model, and create an API key. The hosted preview is invitation-only; request access on the site if you haven't been invited.
+Companion write-up: **[Benchmarking hosted decision models on 1,568 contradiction pairs](https://nicia.ai/articles/decision-model-contradiction-benchmark?utm_source=countercheck)** · Full domain tables & methodology: **[EVALUATION.md](EVALUATION.md)** · Disclosure: Nicia has no commercial relationship with any evaluated model provider.
 
-Start with the **[evaluation approach and results](EVALUATION.md)** if you build or evaluate decision models. You can recompute the published aggregate metrics and analysis offline without provider keys, Cloudflare, or a Countercheck account.
+## The field today (20 models, 880 public + 688 validation pairs)
 
-Hosted API: [OpenAPI](https://countercheck.nicia.ai/openapi.json) · [health](https://countercheck.nicia.ai/health). Hosting and authentication are separate from the evaluation toolkit.
+Ranked by threshold-independent Macro Average Precision across five domains (Wikipedia, science, commercial contracts, business-adjacent language, and finance). Seventeen models are also measured on a disjoint 688-pair validation cohort. Failed and uncertain calls stay in the denominators.
 
-The service is not yet qualified for production. The approved beta targets are evaluation gates,
-not measured results: contradiction precision of at least 0.95, recall of at least 0.90, and a
-definitive negative answer for at least 0.85 of clearly non-contradictory pairs, with confidence
-intervals and category-level reporting. See [the design](docs/design.md) for the complete contract
-and release protocol.
+| Model                   | Vendor     | Status        | Macro AP, 880 pairs | Macro AP, 688 validation | p95 ms, 880 / 688 | Errors, 880 / 688 | In the API |
+| ----------------------- | ---------- | ------------- | ------------------: | -----------------------: | ----------------: | ----------------: | ---------- |
+| GLiDE 27B               | Fastino    | Viable        |               0.934 |                    0.947 |        242 / 2129 |            1 / 75 | No         |
+| drex-max-finance        | Nace       | Viable        |               0.926 |                    0.958 |         305 / 314 |             5 / 1 | No         |
+| Pplx Decider v1.2       | Perplexity | Viable        |               0.925 |                    0.950 |         865 / 688 |             3 / 0 | Yes        |
+| Pplx Decider v1.3       | Perplexity | Viable        |               0.922 |                    0.939 |         416 / 904 |             1 / 0 | No         |
+| drex-max-v1.1           | Nace       | Viable        |               0.918 |                        — |           332 / — |             1 / — | No         |
+| Jev 1.14                | TypeSafe   | Viable        |               0.883 |                    0.918 |         107 / 180 |             0 / 0 | Yes        |
+| drex-max                | Nace       | Deprioritized |               0.908 |                    0.940 |        199 / 1515 |             1 / 3 | No         |
+| Pplx Decider Flash v1.3 | Perplexity | Deprioritized |               0.899 |                    0.905 |         256 / 347 |             1 / 0 | No         |
+| Pplx Decider Flash v1.2 | Perplexity | Deprioritized |               0.886 |                    0.909 |         258 / 240 |             2 / 0 | Yes        |
+| Clef Omni               | Cloudflare | Deprioritized |               0.885 |                    0.911 |         694 / 146 |             1 / 0 | Yes        |
+| drex-v1.5               | Nace       | Deprioritized |               0.871 |                        — |           249 / — |             0 / — | No         |
+| drex-v2.0               | Nace       | Deprioritized |               0.869 |                        — |           288 / — |             2 / — | No         |
+| Clef Flash              | Cloudflare | Deprioritized |               0.848 |                    0.880 |         261 / 520 |             0 / 0 | Yes        |
+| Gemini Decision 1       | Google     | Screened out  |               0.894 |                    0.918 |         541 / 509 |             1 / 1 | No         |
+| d1.2-ultra              | Liquid     | Screened out  |               0.891 |                    0.913 |        384 / 1153 |             0 / 0 | No         |
+| d1.2                    | Liquid     | Screened out  |               0.887 |                    0.919 |         467 / 392 |             0 / 0 | No         |
+| Decision-1.1            | Microsoft  | Screened out  |               0.870 |                    0.875 |         313 / 320 |             0 / 4 | Yes        |
+| Clef                    | Cloudflare | Screened out  |               0.866 |                    0.896 |         787 / 579 |             1 / 0 | Yes        |
+| Decision-1              | Microsoft  | Screened out  |               0.852 |                    0.842 |         403 / 334 |             0 / 0 | No         |
+| GPT-6 Luna Decisions    | OpenAI     | Screened out  |               0.795 |                    0.797 |         534 / 412 |             2 / 0 | Yes        |
 
-## Evaluation
+Verify the full viability screen offline in one command (Python only, no keys):
 
-**Twenty hosted decision models measured as of November 22, 2026**, each on the same 880 public pairs across Wikipedia, science, commercial contracts, business-adjacent language and finance, with one prompt and fixed thresholds. Seventeen are also measured on a disjoint 688-pair validation cohort. Failed and uncertain results stay in the denominators. Nicia has no commercial relationship with any evaluated model provider.
-
-| Status        | Models                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| Viable        | GLiDE 27B, drex-max-finance, Pplx Decider v1.2, Pplx Decider v1.3, drex-max-v1.1, Jev 1.14              |
-| Deprioritized | drex-max, Pplx Decider Flash v1.3, Pplx Decider Flash v1.2, Clef Omni, drex-v1.5, drex-v2.0, Clef Flash |
-| Screened out  | Gemini Decision 1, d1.2-ultra, d1.2, Decision-1.1, Clef, Decision-1, GPT-6 Luna Decisions               |
+```sh
+python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-11-22
+```
 
 - **No model meets all three quality targets together** on any scorecard, with the shared thresholds or with thresholds fitted per model.
 - **Five models lead on ranking quality and are not separable:** GLiDE 27B, drex-max-finance, Pplx Decider v1.2, Pplx Decider v1.3 and drex-max-v1.1.
@@ -45,7 +55,17 @@ A status comes from the [viability screen](eval/results/model-screen-2026-11-22/
 
 Read **[the evaluation page](EVALUATION.md)** for the full field table, results by domain, fitted-threshold results, method, limitations, and how the study evolved. It also covers [adding or re-measuring a model](EVALUATION.md#add-or-re-measure-a-model), which takes one runner, one archiver and one screen. The 204-item human labelling packet is prepared, not yet labelled.
 
-Verify the published numbers using only Python and committed artifacts:
+## Stateless contradiction API
+
+The hosted stateless API compares one caller-supplied claim with up to twenty caller-supplied texts. It reports pair-level contradictions, uncertainty, and the exact submitted text IDs it evaluated. It does not retain a customer corpus, retrieve evidence, choose which text is right, or decide whether a write should be admitted.
+
+**[Try Countercheck online →](https://countercheck.nicia.ai)** — compare statements in your browser, choose a model, and create an API key. The hosted preview is invitation-only; request access on the site if you haven't been invited.
+
+Hosted API: [OpenAPI](https://countercheck.nicia.ai/openapi.json) · [health](https://countercheck.nicia.ai/health). Hosting and authentication are separate from the evaluation toolkit.
+
+The service is not yet qualified for production. The approved beta targets are evaluation gates, not measured results: contradiction precision of at least 0.95, recall of at least 0.90, and a definitive negative answer for at least 0.85 of clearly non-contradictory pairs, with confidence intervals and category-level reporting. See [the design](docs/design.md) for the complete contract and release protocol.
+
+## Verify all published archives offline
 
 ```sh
 python3 -B scripts/verify-eval-release.py
