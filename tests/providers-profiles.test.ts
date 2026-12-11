@@ -3,6 +3,7 @@ import { checkRequestSchema } from "../src/contracts/index.js";
 import { evaluateCheck } from "../src/kernel/index.js";
 import { createJevProvider } from "../src/providers/jev.js";
 import { createClefProvider, createClefRestProvider } from "../src/providers/clef.js";
+import { CLEF_2_MODEL_ID } from "../src/contracts/models.js";
 import { createDeciderProvider } from "../src/providers/decider.js";
 import type { DecisionPayload } from "../src/providers/types.js";
 
@@ -38,7 +39,7 @@ describe("profile transport validation", () => {
         route === "jev"
           ? createJevProvider({ apiKey: "fixture", fetch: send })
           : route === "clef"
-            ? createClefProvider({ run })
+            ? createClefProvider({ run }, CLEF_2_MODEL_ID)
             : route === "clef-rest"
               ? createClefRestProvider({
                   accountId: "a".repeat(32),

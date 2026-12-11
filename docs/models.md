@@ -6,7 +6,7 @@ Countercheck exposes a fixed set of hosted inference models through the check AP
 | Request `model`                      | Display name                         | Provider route                 | Runtime configuration |
 | ------------------------------------ | ------------------------------------ | ------------------------------ | --------------------- |
 | `jev-1.14.0`                         | Jev 1.14                             | TypeSafe HTTPS, pinned version | `TYPESAFE_API_KEY`    |
-| `clef`                               | Clef                                 | Cloudflare Workers AI          | `AI` binding          |
+| `clef-2`                             | Clef 2                               | Cloudflare Workers AI          | `AI` binding          |
 | `clef-flash`                         | Clef Flash                           | Cloudflare Workers AI          | `AI` binding          |
 | `clef-omni`                          | Clef Omni                            | Cloudflare Workers AI          | `AI` binding          |
 | `gpt-6-luna`                         | GPT-6 Luna (OpenAI Decisions)        | OpenAI Decisions               | `OPENAI_API_KEY`      |
@@ -94,4 +94,6 @@ Perplexity Decider v1.3 and Flash v1.3 are measured the same way, on OpenRouter'
 
 Decision-1.1 replaced `microsoft/microsoft-decision-1` in the catalog on November 22, 2026; requests naming the old ID now return `422 invalid_request`. Decision-1.1 passed a one-pair [catalog smoke](model-catalog-validation.md#decision-11-replacement-2026-11-22) and was measured on both evaluation cohorts the same day; the [current field table](../EVALUATION.md#the-field-today) shows it beside the retired Decision-1.
 
-Liquid AI d1.2 (`liquid/d1.2`) and d1.2-ultra (`liquid/d1.2-ultra`) are also evaluation-only `openrouter-candidate` models, pinned to the Liquid provider and the `-20261116` snapshots. They are not selectable. The [current field table](../EVALUATION.md#the-field-today) shows where every measured model stands, including which of the eight selectable models the viability screen has set aside.
+Liquid AI d1.2 (`liquid/d1.2`) and d1.2-ultra (`liquid/d1.2-ultra`) are also evaluation-only `openrouter-candidate` models, pinned to the Liquid provider and the `-20261116` snapshots. They are not selectable.
+
+Clef 2 (`clef-2`, Workers AI model `@cf/cloudflare/clef-2`) replaced `clef` in the catalog on December 11, 2026; requests naming `clef` now return `422 invalid_request`. Clef 2 passed a one-pair [catalog smoke](model-catalog-validation.md#clef-2-replacement-2026-12-11) and was measured on both evaluation cohorts the same day. The [current field table](../EVALUATION.md#the-field-today) shows where every measured model stands, including which of the eight selectable models the viability screen has set aside.
