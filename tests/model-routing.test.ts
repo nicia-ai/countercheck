@@ -159,7 +159,7 @@ describe("explicit hosted model routing", () => {
     });
     expect((catalog as { models: { id: string }[] }).models.map(({ id }) => id)).toEqual([
       "jev-1.14.0",
-      "clef",
+      "clef-2",
       "clef-flash",
       "clef-omni",
       "gpt-6-luna",
@@ -287,6 +287,7 @@ describe("explicit hosted model routing", () => {
     "kev-latest",
     "gpt-6-luna-preview",
     "microsoft/microsoft-decision-1",
+    "clef",
     null,
     {},
   ])("rejects unsupported model %j before authentication or reservation", async (model) => {
@@ -315,7 +316,7 @@ describe("explicit hosted model routing", () => {
     "retains test provider injection while reserving the requested %s route",
     async (model: Model) => {
       const injected: DecisionProvider = {
-        id: model === "clef" ? "typesafe" : "cloudflare-workers-ai",
+        id: model === "clef-2" ? "typesafe" : "cloudflare-workers-ai",
         model: "synthetic-override",
         classify: vi.fn(async (payload) => decision(payload)),
       };

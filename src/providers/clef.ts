@@ -1,4 +1,4 @@
-import { CLEF_MODEL_ID } from "../contracts/models.js";
+import { CLEF_2_MODEL_ID, CLEF_FLASH_MODEL_ID, CLEF_OMNI_MODEL_ID } from "../contracts/models.js";
 import { ServiceError } from "../contracts/errors.js";
 import { assertReportedModel, validatePayloadResponse } from "./response.js";
 import type { DecisionPayload, DecisionProvider } from "./types.js";
@@ -9,14 +9,16 @@ import { malformedProvider } from "./response.js";
 export interface ClefBinding {
   run(model: string, input: unknown): Promise<unknown>;
 }
-export const CLEF_MODEL = CLEF_MODEL_ID;
+/** The original Clef, retired from the catalog; evaluation-only routes reproduce its studies. */
+export const CLEF_MODEL = "clef";
 export const CLEF_BINDING_MODEL = "@cf/cloudflare/clef";
-export type ClefModel = "clef" | "clef-flash" | "clef-omni";
+export type ClefModel =
+  typeof CLEF_2_MODEL_ID | typeof CLEF_FLASH_MODEL_ID | typeof CLEF_OMNI_MODEL_ID;
 
 /** The binding cannot cancel GPU work: HTTP owns its race and discards late answers. */
 export function createClefProvider(
   binding: ClefBinding,
-  model: ClefModel = CLEF_MODEL,
+  model: ClefModel | typeof CLEF_MODEL,
 ): DecisionProvider {
   const requestBody = (payload: DecisionPayload) => ({ ...payload, model });
   return {
