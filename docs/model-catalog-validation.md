@@ -57,6 +57,21 @@ The same synthetic pair through the shipped adapter and `balanced-v1` kernel:
 No model revision was reported. The adapter accepts only the canonical ID or this reviewed
 snapshot; the Decision-1 snapshot is now a mismatch on this route.
 
+## Clef 2 replacement, 2026-12-11
+
+`clef-2` replaced `clef` in the catalog. Cloudflare serves it as `@cf/cloudflare/clef-2` with the
+same request format and price as Clef. The tables above are unchanged.
+
+The same synthetic pair through the shipped binding adapter, Wrangler's remote binding proxy in the
+`nicia-ai` profile, and the `balanced-v1` kernel:
+
+| Requested model | Reported model | Observed result          |
+| --------------- | -------------- | ------------------------ |
+| `clef-2`        | `clef-2`       | Completed; contradiction |
+
+No model revision was reported. The binding route accepts only the requested ID, so a `clef`
+identity is a mismatch on this route.
+
 This one-pair smoke verifies connectivity and response handling. It cannot compare accuracy,
 calibration, domain coverage, or production latency. Existing benchmark reports remain separate;
 new hosted availability does not imply a new model-quality claim.

@@ -25,7 +25,7 @@ const output = (model?: string) => ({
 });
 const sendOutput = (model?: string) =>
   vi.fn<typeof fetch>(async () => Response.json(output(model)));
-const clefModels: ClefModel[] = ["clef", "clef-flash", "clef-omni"];
+const clefModels: ClefModel[] = ["clef-2", "clef-flash", "clef-omni"];
 const routerModels: OpenRouterDecisionModel[] = [
   "microsoft/microsoft-decision-1.1",
   "perplexity/pplx-decider-v1.2",

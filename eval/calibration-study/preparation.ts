@@ -11,11 +11,13 @@ import { jsonLines } from "../datasets.js";
 import { parseCheckRequest } from "../../src/contracts/index.js";
 import { compileCheck } from "../../src/kernel/index.js";
 import { providerFor } from "../../src/providers/catalog.js";
+import { CLEF_MODEL, createClefProvider } from "../../src/providers/clef.js";
 import {
   createOpenRouterRouteProvider,
   type OpenRouterRoute,
 } from "../../src/providers/decider.js";
 import { MODEL_IDS, type Model } from "../../src/contracts/models.js";
+import type { DecisionProvider } from "../../src/providers/types.js";
 import { createFastinoProvider, FASTINO_GLIDE_MODEL } from "../fastino-provider.js";
 
 export const ARCHIVE =
@@ -146,14 +148,23 @@ export function missAnalysis(rows: Archived[]) {
 
 const reverseKey = (pair: Pair) =>
   contentKey({ ...pair, claim: pair.evidence, evidence: pair.claim });
-// Retired catalog routes, kept only so the shape check matches the archived request bodies.
-const RETIRED_SHAPE_ROUTES = {
-  "microsoft/microsoft-decision-1": {
-    model: "microsoft/microsoft-decision-1",
-    reportedSnapshot: "microsoft/microsoft-decision-1-20261009",
-    providerId: "openrouter-microsoft",
+const offlineBinding = {
+  run: async () => {
+    throw new Error("Offline only");
   },
-} as const satisfies Partial<Record<(typeof ARCHIVED_CATALOG)[number], OpenRouterRoute>>;
+};
+const decisionOneRoute: OpenRouterRoute = {
+  model: "microsoft/microsoft-decision-1",
+  reportedSnapshot: "microsoft/microsoft-decision-1-20261009",
+  providerId: "openrouter-microsoft",
+};
+// Retired catalog routes, kept only so the shape check matches the archived request bodies.
+const RETIRED_SHAPE_PROVIDERS = {
+  clef: () => createClefProvider(offlineBinding, CLEF_MODEL),
+  "microsoft/microsoft-decision-1": () =>
+    createOpenRouterRouteProvider({ apiKey: "offline-shape-only", route: decisionOneRoute }),
+} satisfies Partial<Record<(typeof ARCHIVED_CATALOG)[number], () => DecisionProvider>>;
+type RetiredShapeModel = keyof typeof RETIRED_SHAPE_PROVIDERS;
 const isCatalogModel = (id: string): id is Model => (MODEL_IDS as readonly string[]).includes(id);
 const shapeProviders = [
   ...ARCHIVED_CATALOG.map((id) =>
@@ -163,18 +174,11 @@ const shapeProviders = [
             TYPESAFE_API_KEY: "offline-shape-only",
             OPENAI_API_KEY: "offline-shape-only",
             OPENROUTER_API_KEY: "offline-shape-only",
-            AI: {
-              run: async () => {
-                throw new Error("Offline only");
-              },
-            },
+            AI: offlineBinding,
           },
           id,
         )
-      : createOpenRouterRouteProvider({
-          apiKey: "offline-shape-only",
-          route: RETIRED_SHAPE_ROUTES[id],
-        }),
+      : RETIRED_SHAPE_PROVIDERS[id as RetiredShapeModel](),
   ),
   createFastinoProvider({ apiKey: "offline-shape-only" }),
 ];

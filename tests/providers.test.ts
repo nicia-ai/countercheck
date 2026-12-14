@@ -6,7 +6,9 @@ import {
   createClefProvider,
   createClefRestProvider,
   CLEF_BINDING_MODEL,
+  CLEF_MODEL,
 } from "../src/providers/clef.js";
+import { CLEF_2_MODEL_ID } from "../src/contracts/models.js";
 import { createDeciderProvider, DECIDER_MODEL, DECIDER_URL } from "../src/providers/decider.js";
 import {
   MAX_PROVIDER_RESPONSE_BYTES,
@@ -300,9 +302,9 @@ describe("explicit challenger adapters", () => {
     async (model) => {
       const raw = { ...output(), model };
       const run = vi.fn(async () => raw);
-      await expect(createClefProvider({ run }).classify(payload(), signal())).rejects.toMatchObject(
-        { status: 502, code: "provider_model_mismatch" },
-      );
+      await expect(
+        createClefProvider({ run }, CLEF_MODEL).classify(payload(), signal()),
+      ).rejects.toMatchObject({ status: 502, code: "provider_model_mismatch" });
       expect(run).toHaveBeenCalledOnce();
       const send = fakeFetch(() =>
         Response.json({ success: true, result: raw, errors: [], messages: [] }),
@@ -317,30 +319,36 @@ describe("explicit challenger adapters", () => {
       expect(send).toHaveBeenCalledOnce();
     },
   );
-  it("calls full Clef binding once, with no HTTP dependencies", async () => {
+  it("calls the original Clef binding once, with no HTTP dependencies", async () => {
     const run = vi.fn(async () => ({ ...output(), model: "clef" }));
-    const result = await createClefProvider({ run }).classify(payload(), signal());
+    const result = await createClefProvider({ run }, CLEF_MODEL).classify(payload(), signal());
     expect(run).toHaveBeenCalledTimes(1);
     expect(run.mock.calls[0]).toEqual([CLEF_BINDING_MODEL, { ...payload(), model: "clef" }]);
     expect(result).toMatchObject({ model: "clef" });
   });
   it("maps binding failures safely and rejects late answers after cancellation", async () => {
-    const broken = createClefProvider({
-      run: async () => {
-        throw new Error("sensitive binding message");
+    const broken = createClefProvider(
+      {
+        run: async () => {
+          throw new Error("sensitive binding message");
+        },
       },
-    });
+      CLEF_2_MODEL_ID,
+    );
     await expect(broken.classify(payload(), signal())).rejects.toMatchObject({
       status: 503,
       message: "The inference provider is unavailable.",
     });
     const controller = new AbortController();
-    const late = createClefProvider({
-      run: async () => {
-        controller.abort();
-        return output();
+    const late = createClefProvider(
+      {
+        run: async () => {
+          controller.abort();
+          return output();
+        },
       },
-    });
+      CLEF_2_MODEL_ID,
+    );
     await expect(late.classify(payload(), controller.signal)).rejects.toMatchObject({
       status: 504,
     });
