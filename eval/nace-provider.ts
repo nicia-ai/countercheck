@@ -14,6 +14,7 @@ export const naceModelSchema = z.enum([
   "drex-max",
   "drex-max-v1.1",
   "drex-max-finance",
+  "drex-max-v2",
 ]);
 export type NaceModel = z.infer<typeof naceModelSchema>;
 export const NACE_SYSTEMONE_URL = "https://console.nace.ai/v1/systemone";

@@ -21,7 +21,7 @@ const HELP = `Measure one model on a screen cohort's frozen inputs (sequential, 
 Usage: pnpm eval:measure --cohort ID --backend BACKEND [--model ID] --live \\
          --max-calls N --cost-per-call-usd USD --max-spend-usd USD --out NEW_DIRECTORY
   --cohort ID          A cohort in ${SCREEN_CONFIG_PATH}
-  --backend, --model   Passed to pnpm eval:run (hosted, nace, openrouter-candidate, fastino)
+  --backend, --model   Passed to pnpm eval:run (hosted, nace, subq, openrouter-candidate, fastino)
   --interval-ms N      Optional minimum between call starts, outside measured latency
 An ${PROBE_INPUT.id} on synthetic fixtures runs first and is excluded from quality rows.
 Archive the finished run with scripts/archive-measurement.py before adding it to the cohort.`;

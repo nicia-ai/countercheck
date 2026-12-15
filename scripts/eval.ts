@@ -22,6 +22,7 @@ import { profileSchema, modelSchema, type CheckRequest } from "../src/contracts/
 import { evaluationProvider } from "../eval/providers.js";
 import { naceModelSchema } from "../eval/nace-provider.js";
 import { openRouterCandidateSchema } from "../eval/openrouter-candidates.js";
+import { subqModelSchema } from "../eval/subq-provider.js";
 
 const BACKENDS = [
   "fake",
@@ -29,6 +30,7 @@ const BACKENDS = [
   "hosted",
   "fastino",
   "nace",
+  "subq",
   "openrouter-candidate",
   "jev",
   "jev-direct",
@@ -39,6 +41,7 @@ const BACKENDS = [
 const MODEL_SCHEMAS = {
   hosted: modelSchema,
   nace: naceModelSchema,
+  subq: subqModelSchema,
   "openrouter-candidate": openRouterCandidateSchema,
 } as const;
 
@@ -48,8 +51,8 @@ Usage: pnpm eval:run --manifest FILE --backend fake --out PREFIX
        pnpm eval:run --manifest FILE --backend service --url https://... --live --limit 10 --max-calls 10 --max-spend-usd 1 --cost-per-call-usd 0.01 --out PREFIX
        pnpm eval:run --manifest FILE --backend replay --predictions FILE --out PREFIX
 Options:
-  --backend fake|service|hosted|fastino|nace|openrouter-candidate|jev|jev-direct|clef|decider|replay
-  --model ID                     Required with hosted, nace or openrouter-candidate; explicit ID, no aliases
+  --backend fake|service|hosted|fastino|nace|subq|openrouter-candidate|jev|jev-direct|clef|decider|replay
+  --model ID                     Required with hosted, nace, subq or openrouter-candidate; explicit ID, no aliases
   --profile balanced-v1|semantic-v2|structured-value-v1 (default balanced-v1; candidates experimental)
   --manifest FILE --out PREFIX   Required; emits PREFIX.json and PREFIX.md; refuses overwrite
   --live                         Mandatory for all network/model calls (never inferred from credentials)
@@ -132,7 +135,7 @@ async function main(): Promise<void> {
     throw new Error("Required --manifest --backend --out; use --help");
   const modelSchemaForBackend = MODEL_SCHEMAS[args.backend as keyof typeof MODEL_SCHEMAS];
   if (args.model !== undefined && !modelSchemaForBackend)
-    throw new Error("Use --model only with --backend hosted, nace or openrouter-candidate");
+    throw new Error("Use --model only with --backend hosted, nace, subq or openrouter-candidate");
   const model = modelSchemaForBackend?.parse(args.model);
   const profile: CheckRequest["profile"] = profileSchema.parse(args.profile ?? "balanced-v1");
   if (args.backend === "replay" && args.profile !== undefined)
