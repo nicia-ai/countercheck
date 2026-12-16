@@ -37,7 +37,7 @@ and release protocol.
 - **Gemini Decision 2 was measured on its release day, December 15.** It ties Decision 1 on ranking at about half the p95 latency (258 ms on the 880 pairs), and stays viable for speed rather than quality.
 - **Clef 2 replaced Clef in the API on December 11, its release day.** It joins the leaders, ranks contracts best of any model in both cohorts and completed every call; it is weaker on Wikipedia.
 - **Pplx Decider v1.3 and Flash v1.3 tie their v1.2 predecessors** in both cohorts. They were measured through OpenRouter's `:free` variants, the only v1.3 endpoints listed so far, and are evaluation-only.
-- **Jev is the fastest route.** 1.16, measured December 16, runs at 73 ms p95 on the 880 pairs (1.14: 107 ms) but does not rank better and clears more true contradictions at the shipped thresholds (28% against 20%). The API stays on 1.14.
+- **Jev is the fastest route.** 1.16, measured December 16, runs at 73 ms p95 on the 880 pairs (1.14: 107 ms) but does not rank better and clears more true contradictions at the shipped thresholds (28% against 20%). The API stays on 1.14. [Read the write-up](docs/evaluations/jev-1.16-2026-12-16.md).
 - **Gemini Decision 1 was measured on its release day and lands mid-field:** mid-field on ranking, best on science, and set aside because drex-max-finance ranks better in both cohorts at lower latency.
 - **Liquid d1.2 and d1.2-ultra rank with Jev 1.14 and are screened out** behind drex-max-finance; ultra does not rank better than d1.2.
 - **Fitted thresholds help but do not close the gap.** The best validated results are 96.7% precision / 69.8% recall / 70.6% negative coverage (drex-max-finance) and 96.0 / 67.5 / 74.2 (Pplx Decider v1.2); their difference is within its paired interval.
