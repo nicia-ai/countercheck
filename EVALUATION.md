@@ -425,7 +425,13 @@ python3 -B scripts/screen-models.py --out eval/results/model-screen-YYYY-MM-DD
 
 The runner refuses to start if a cohort input or any shared kernel, prompt, transport or scoring file differs from the hashes recorded for the cohort. It runs an eight-pair synthetic integration probe before spending on the cohort and stops on an account or rate rejection. The archiver reuses the redacted pairs already committed for the cohort after checking the measured text hashes, so no pair text enters a new archive. A re-run under the same model ID replaces that model's earlier rows in the next screen; a new version under a new ID is screened beside the old one. Each screen keeps its own snapshot of the cohort list, so earlier screens stay verifiable.
 
-A new OpenRouter model is registered in [`eval/openrouter-candidates.ts`](eval/openrouter-candidates.ts) with its reviewed dated snapshot and endpoint. That makes it measurable, not selectable: joining the API catalog is a separate decision.
+Models are registered in [`eval/models.json`](eval/models.json), the source of truth for this evaluation and for [admission-decision-eval](https://github.com/nicia-ai/admission-decision-eval). For a new model:
+
+1. Add an entry with its exact ID, endpoint, key variable, the model ID its responses report and, for OpenRouter, the provider pin. A System One endpoint uses `"backend": "systemone"` and needs no code. A new version makes its predecessor `superseded` unless the predecessor is still in the API.
+2. Measure and archive it here, as above.
+3. In admission-decision-eval, run `npm run sync-models`, then run and publish its passes.
+
+`pnpm eval:coverage` here and `npm run coverage` there list current models that are missing results. Registering a model makes it measurable, not selectable: joining the API catalog is a separate decision.
 
 OpenRouter `:free` variants allow 20 requests per minute and, on accounts that have bought credits, 1,000 requests per UTC day (`free_model_daily_requests` in `GET /api/v1/key`). Each cohort run must fit inside one day, so pass `--interval-ms 3100` and run one model/cohort pair per UTC day. The runner stops on a rate rejection rather than retrying.
 

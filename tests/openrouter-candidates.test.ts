@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  OPENROUTER_CANDIDATE_ROUTES,
+  openRouterCandidateRoute,
   createOpenRouterCandidateProvider,
   openRouterCandidateSchema,
 } from "../eval/openrouter-candidates.js";
@@ -35,7 +35,7 @@ describe("evaluation-only OpenRouter candidates", () => {
   it.each(candidates)(
     "pins %s to its reviewed endpoint and snapshot with fallback disabled",
     async (model) => {
-      const route = OPENROUTER_CANDIDATE_ROUTES[model];
+      const route = openRouterCandidateRoute(model);
       const send = vi.fn<typeof fetch>(async () => Response.json(output(route.reportedSnapshot)));
       const provider = createOpenRouterCandidateProvider({
         apiKey: "synthetic",
