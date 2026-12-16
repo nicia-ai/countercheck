@@ -5,6 +5,7 @@ import type { DecisionProvider } from "../src/providers/types.js";
 // Evaluation only. Measuring a candidate here does not add it to the API catalog.
 export const openRouterCandidateSchema = z.enum([
   "google/gemini-decision-1",
+  "google/gemini-decision-2",
   "perplexity/pplx-decider-v1.3:free",
   "perplexity/pplx-decider-flash-v1.3:free",
   "liquid/d1.2",
@@ -17,6 +18,12 @@ export const OPENROUTER_CANDIDATE_ROUTES: Record<OpenRouterCandidate, OpenRouter
   "google/gemini-decision-1": {
     model: "google/gemini-decision-1",
     reportedSnapshot: "google/gemini-decision-1-20261111",
+    providerId: "openrouter-google",
+    only: ["Google AI Studio"],
+  },
+  "google/gemini-decision-2": {
+    model: "google/gemini-decision-2",
+    reportedSnapshot: "google/gemini-decision-2-20261215",
     providerId: "openrouter-google",
     only: ["Google AI Studio"],
   },

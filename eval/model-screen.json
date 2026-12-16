@@ -60,7 +60,8 @@
         "eval/results/clef-2-archive-880-2026-12-11/observations.redacted.jsonl.gz",
         "eval/results/drex-max-v2-archive-880-2026-12-14/observations.redacted.jsonl.gz",
         "eval/results/subq-snap-1.3-archive-880-2026-12-14/observations.redacted.jsonl.gz",
-        "eval/results/liquid-d1.3-ultra-archive-880-2026-12-14/observations.redacted.jsonl.gz"
+        "eval/results/liquid-d1.3-ultra-archive-880-2026-12-14/observations.redacted.jsonl.gz",
+        "eval/results/gemini-decision-2-archive-880-2026-12-15/observations.redacted.jsonl.gz"
       ]
     },
     {
@@ -88,7 +89,8 @@
         "eval/results/clef-2-validation-688-2026-12-11/observations.redacted.jsonl.gz",
         "eval/results/drex-max-v2-validation-688-2026-12-14/observations.redacted.jsonl.gz",
         "eval/results/subq-snap-1.3-validation-688-2026-12-14/observations.redacted.jsonl.gz",
-        "eval/results/liquid-d1.3-ultra-validation-688-2026-12-14/observations.redacted.jsonl.gz"
+        "eval/results/liquid-d1.3-ultra-validation-688-2026-12-14/observations.redacted.jsonl.gz",
+        "eval/results/gemini-decision-2-validation-688-2026-12-15/observations.redacted.jsonl.gz"
       ]
     }
   ]
