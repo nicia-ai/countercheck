@@ -88,7 +88,8 @@
       "backend": "none",
       "protocol": "systemone",
       "url": "https://openrouter.ai/api/alpha/decisions",
-      "keyEnv": "OPENROUTER_API_KEY"
+      "keyEnv": "OPENROUTER_API_KEY",
+      "openrouter": { "providerId": "openrouter-microsoft" }
     },
     {
       "id": "microsoft/microsoft-decision-1.1",
