@@ -260,7 +260,7 @@
     {
       "id": "drex-max-finance",
       "name": "drex-max-finance",
-      "status": "current",
+      "status": "retired",
       "backend": "nace",
       "protocol": "systemone",
       "url": "https://console.nace.ai/v1/systemone",
