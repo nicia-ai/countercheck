@@ -23,26 +23,28 @@ and release protocol.
 
 ## Evaluation
 
-**Twenty-one hosted decision models measured as of December 11, 2026**, each on the same 880 public pairs across Wikipedia, science, commercial contracts, business-adjacent language and finance, with one prompt and fixed thresholds. Eighteen are also measured on a disjoint 688-pair validation cohort. Failed and uncertain results stay in the denominators. Nicia has no commercial relationship with any evaluated model provider.
+**Twenty-six hosted decision models measured as of December 16, 2026**, each on the same 880 public pairs across Wikipedia, science, commercial contracts, business-adjacent language and finance, with one prompt and fixed thresholds. Twenty-three are also measured on a disjoint 688-pair validation cohort. Failed and uncertain results stay in the denominators. Nicia has no commercial relationship with any evaluated model provider.
 
-| Status        | Models                                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| Viable        | GLiDE 27B, drex-max-finance, Pplx Decider v1.2, Clef 2, Pplx Decider v1.3, drex-max-v1.1, Jev 1.14      |
-| Deprioritized | drex-max, Pplx Decider Flash v1.3, Pplx Decider Flash v1.2, Clef Omni, drex-v1.5, drex-v2.0, Clef Flash |
-| Screened out  | Gemini Decision 1, d1.2-ultra, d1.2, Decision-1.1, Clef, Decision-1, GPT-6 Luna Decisions               |
+| Status        | Models                                                                                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viable        | GLiDE 27B, d1.3-ultra, drex-max-finance, Pplx Decider v1.2, Clef 2, drex-max-v2, Pplx Decider v1.3, drex-max-v1.1, Gemini Decision 2, Jev 1.14, Jev 1.16 |
+| Deprioritized | SubQ Snap 1.3, drex-max, Pplx Decider Flash v1.3, Pplx Decider Flash v1.2, Clef Omni, drex-v1.5, drex-v2.0, Clef Flash                                   |
+| Screened out  | Gemini Decision 1, d1.2-ultra, d1.2, Decision-1.1, Clef, Decision-1, GPT-6 Luna Decisions                                                                |
 
 - **No model meets all three quality targets together** on any scorecard, with the shared thresholds or with thresholds fitted per model.
-- **Six models lead on ranking quality and are not separable:** GLiDE 27B, drex-max-finance, Pplx Decider v1.2, Clef 2, Pplx Decider v1.3 and drex-max-v1.1.
+- **Eight models lead on ranking quality and are not separable:** GLiDE 27B, d1.3-ultra, drex-max-finance, Pplx Decider v1.2, Clef 2, drex-max-v2, Pplx Decider v1.3 and drex-max-v1.1.
+- **Three models were added on December 14–15.** Liquid d1.3-ultra improves significantly on d1.2-ultra and joins the leaders; Nace drex-max-v2 is viable and tied with drex-max-finance on the 880 pairs; SubQ Snap 1.3 completed every call but ranks below the leaders.
+- **Gemini Decision 2 was measured on its release day, December 15.** It ties Decision 1 on ranking at about half the p95 latency (258 ms on the 880 pairs), and stays viable for speed rather than quality.
 - **Clef 2 replaced Clef in the API on December 11, its release day.** It joins the leaders, ranks contracts best of any model in both cohorts and completed every call; it is weaker on Wikipedia.
 - **Pplx Decider v1.3 and Flash v1.3 tie their v1.2 predecessors** in both cohorts. They were measured through OpenRouter's `:free` variants, the only v1.3 endpoints listed so far, and are evaluation-only.
-- **Jev 1.14 is the fastest route** (107 ms p95 on the 880 pairs) and completed every call; it ranks below the leaders.
-- **Gemini Decision 1 was measured on its release day and lands mid-field:** ninth of twenty-one on ranking, best on science, and set aside because drex-max-finance ranks better in both cohorts at lower latency.
+- **Jev is the fastest route.** 1.16, measured December 16, runs at 73 ms p95 on the 880 pairs (1.14: 107 ms) but does not rank better and clears more true contradictions at the shipped thresholds (28% against 20%). The API stays on 1.14. [Read the write-up](docs/evaluations/jev-1.16-2026-12-16.md).
+- **Gemini Decision 1 was measured on its release day and lands mid-field:** mid-field on ranking, best on science, and set aside because drex-max-finance ranks better in both cohorts at lower latency.
 - **Liquid d1.2 and d1.2-ultra rank with Jev 1.14 and are screened out** behind drex-max-finance; ultra does not rank better than d1.2.
 - **Fitted thresholds help but do not close the gap.** The best validated results are 96.7% precision / 69.8% recall / 70.6% negative coverage (drex-max-finance) and 96.0 / 67.5 / 74.2 (Pplx Decider v1.2); their difference is within its paired interval.
 - **Decision-1.1 replaced Decision-1 in the API on November 22.** It ranks above Decision-1 in both cohorts without a significant macro difference, with lower p95 latency in both, and is screened out behind drex-max-finance.
-- **The API catalog trails the measurements.** Three of the eight selectable models are viable; GLiDE, Nace Drex, Gemini Decision 1, the v1.3 Deciders and Liquid d1.2 are evaluation-only.
+- **The API catalog trails the measurements.** Three of the eight selectable models are viable; GLiDE, Jev 1.16, Nace Drex, SubQ Snap 1.3, both Gemini Decision models, the v1.3 Deciders and the Liquid models are evaluation-only.
 
-A status comes from the [viability screen](eval/results/model-screen-2026-12-11/README.md): a paired comparison of ranking quality and latency across both cohorts. It directs evaluation effort and changes nothing in the API. These are native public labels, development data and one pass per model, not human-adjudicated service-contract results.
+A status comes from the [viability screen](eval/results/model-screen-2026-12-16/README.md): a paired comparison of ranking quality and latency across both cohorts. It directs evaluation effort and changes nothing in the API. These are native public labels, development data and one pass per model, not human-adjudicated service-contract results.
 
 Read **[the evaluation page](EVALUATION.md)** for the full field table, results by domain, fitted-threshold results, method, limitations, and how the study evolved. It also covers [adding or re-measuring a model](EVALUATION.md#add-or-re-measure-a-model), which takes one runner, one archiver and one screen. The 204-item human labelling packet is prepared, not yet labelled.
 
@@ -67,7 +69,17 @@ python3 -B scripts/archive-measurement.py --verify eval/results/microsoft-decisi
 python3 -B scripts/archive-measurement.py --verify eval/results/microsoft-decision-1.1-validation-688-2026-11-22
 python3 -B scripts/archive-measurement.py --verify eval/results/clef-2-archive-880-2026-12-11
 python3 -B scripts/archive-measurement.py --verify eval/results/clef-2-validation-688-2026-12-11
-python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-11
+python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v2-archive-880-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v2-validation-688-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/subq-snap-1.3-archive-880-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/subq-snap-1.3-validation-688-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-ultra-archive-880-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-ultra-validation-688-2026-12-14
+python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-2-archive-880-2026-12-15
+python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-2-validation-688-2026-12-15
+python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-validation-688-2026-12-16
+python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-16
 ```
 
 To exercise the runner without credentials or model calls:

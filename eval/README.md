@@ -189,7 +189,7 @@ For a fresh Fastino phase, `--prior-probes` defaults to zero; set it only to the
 
 ## Measure a new or updated model
 
-`pnpm eval:measure` runs one model over a screen cohort from [`model-screen.json`](model-screen.json): frozen inputs, shipped `balanced-v1` prompt, one sequential pass, no retries or fallback, with a synthetic integration probe first. It works with the `hosted`, `nace`, `fastino` and `openrouter-candidate` backends. `scripts/archive-measurement.py` turns the finished run into a redacted archive and verifies it offline; [`EVALUATION.md`](../EVALUATION.md#add-or-re-measure-a-model) has the full command sequence. The `openrouter-candidate` backend reads `OPENROUTER_API_KEY` and accepts only the evaluation-only IDs in [`openrouter-candidates.ts`](openrouter-candidates.ts), each pinned to a reviewed endpoint and dated snapshot.
+`pnpm eval:measure` runs one model over a screen cohort from [`model-screen.json`](model-screen.json): frozen inputs, shipped `balanced-v1` prompt, one sequential pass, no retries or fallback, with a synthetic integration probe first. It works with the `hosted`, `nace`, `subq`, `fastino` and `openrouter-candidate` backends. The `subq` backend reads `SUBQ_API_KEY` and accepts only `subq-snap-1.3`; `subq-snap-latest` and retired IDs are rejected and the reported model must match. `scripts/archive-measurement.py` turns the finished run into a redacted archive and verifies it offline; [`EVALUATION.md`](../EVALUATION.md#add-or-re-measure-a-model) has the full command sequence. The `openrouter-candidate` backend reads `OPENROUTER_API_KEY` and accepts only the evaluation-only IDs in [`openrouter-candidates.ts`](openrouter-candidates.ts), each pinned to a reviewed endpoint and dated snapshot.
 
 ## Nace Drex evaluations
 
@@ -197,7 +197,7 @@ Max and Max Finance also have a [6,400-call separate calibration study](results/
 
 Measured November 6: [five-model Nace archive and fourteen-model comparison](results/nace-2026-11-06/README.md). Recompute its metrics offline with `python3 -B scripts/compare-nace.py --verify eval/results/nace-2026-11-06`.
 
-The evaluation-only `nace` backend reads `NACE_API_KEY` from the calling environment. It requires an explicit active ID: `drex-v1.5`, `drex-v2.0`, `drex-max`, `drex-max-v1.1`, or `drex-max-finance`. Aliases and retired IDs are rejected; the reported model must match the request. The adapter sends the same structured state, instructions and criteria through Nace's native System One endpoint, with no prompt conversion, retries or fallback. This does not add a production route or require a production secret.
+The evaluation-only `nace` backend reads `NACE_API_KEY` from the calling environment. It requires an explicit active ID: `drex-v1.5`, `drex-v2.0`, `drex-max`, `drex-max-v1.1`, `drex-max-finance`, or `drex-max-v2`. Aliases and retired IDs are rejected for new measurements (the first four now forward to a different Nace model); the reported model must match the request. The adapter sends the same structured state, instructions and criteria through Nace's native System One endpoint, with no prompt conversion, retries or fallback. This does not add a production route or require a production secret.
 
 ```sh
 # Keep the key in ignored .env; Node loads it without printing it.
