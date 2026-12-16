@@ -15,6 +15,8 @@ export const EXECUTION_SOURCES = [
   "eval/openrouter-candidates.ts",
   "eval/nace-provider.ts",
   "eval/subq-provider.ts",
+  "eval/typesafe-candidates.ts",
+  "eval/pinned-systemone-provider.ts",
   "eval/fastino-provider.ts",
   "eval/http-status-observer.ts",
   "eval/register-http-status.ts",

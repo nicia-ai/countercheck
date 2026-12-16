@@ -3,6 +3,7 @@ import type { DecisionProvider } from "../src/providers/types.js";
 import type { NaceModel } from "./nace-provider.js";
 import type { OpenRouterCandidate } from "./openrouter-candidates.js";
 import type { SubqModel } from "./subq-provider.js";
+import type { TypesafeCandidate } from "./typesafe-candidates.js";
 
 type Credentials = Readonly<Record<string, string | undefined>>;
 function required(env: Credentials, name: string): string {
@@ -15,7 +16,7 @@ function required(env: Credentials, name: string): string {
 export async function evaluationProvider(
   backend: string,
   env: Credentials = process.env,
-  model?: Model | NaceModel | OpenRouterCandidate | SubqModel,
+  model?: Model | NaceModel | OpenRouterCandidate | SubqModel | TypesafeCandidate,
 ): Promise<(DecisionProvider & { dispose?: () => Promise<void> }) | undefined> {
   if (backend === "nace") {
     const { createNaceProvider, naceModelSchema } = await import("./nace-provider.js");
@@ -29,6 +30,14 @@ export async function evaluationProvider(
     return createSubqProvider({
       apiKey: required(env, "SUBQ_API_KEY"),
       model: subqModelSchema.parse(model),
+    });
+  }
+  if (backend === "typesafe-candidate") {
+    const { createTypesafeCandidateProvider, typesafeCandidateSchema } =
+      await import("./typesafe-candidates.js");
+    return createTypesafeCandidateProvider({
+      apiKey: required(env, "TYPESAFE_API_KEY"),
+      model: typesafeCandidateSchema.parse(model),
     });
   }
   if (backend === "openrouter-candidate") {

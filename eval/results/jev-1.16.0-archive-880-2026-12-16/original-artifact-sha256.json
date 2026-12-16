@@ -1,0 +1,27 @@
+{
+  "vitaminc": {
+    "report": "a8b5ed240baf7e0a4265df8cc7a5839cf34e815dee626011e021c03e208cb4be",
+    "checkpoint": "ba4a492e12f8d09c4feae1d6f864d6a140631a19c566ce34ae3942d9c2779a9c",
+    "http_status": "d90396d0acfb6b00b864729a616728216042f8a1481927ec21703c885e5cd74d"
+  },
+  "scifact": {
+    "report": "2b8c2a8899fec7aceb5a45111e7ba6d6be4d408077435d25b62572afed00205f",
+    "checkpoint": "711bb2d681d6fb8838ad31576fa891f35198f0de178c34fc0eeae490236d43b2",
+    "http_status": "2e2b9906a7861c81a3af08f8da68e90660ba123f2af0f720141d3e211e314cb2"
+  },
+  "contractnli": {
+    "report": "0d34515824c99b0ff45c047d10c9051bfce4850ad0703874da8dc42a17141285",
+    "checkpoint": "211487254bf018024d7b81173a32a8a4568997fea45b539c283b663a1eafa056",
+    "http_status": "2e2b9906a7861c81a3af08f8da68e90660ba123f2af0f720141d3e211e314cb2"
+  },
+  "mnli": {
+    "report": "dfc8dd88e97cd999ed6c637d3b6419b854bb6d2edd7c23b2e12c2614c21a5fb0",
+    "checkpoint": "82fb57836592e6c042642ef9f3c319ad904f92bdf3fe4f6d53acf5335b928b70",
+    "http_status": "d90396d0acfb6b00b864729a616728216042f8a1481927ec21703c885e5cd74d"
+  },
+  "findver": {
+    "report": "fb5aaff9eb531c182768cbc7082ee24fc9f706ff22c28e0e3d14de0d11ecfd98",
+    "checkpoint": "f04af5a79f8387073d846d13c918813430204e0ff139a804932b8219a1ac848e",
+    "http_status": "b16a734719c7a7b1b40d886cec0ccab5a47424236b1287f5c10ae1bec8efaf35"
+  }
+}
