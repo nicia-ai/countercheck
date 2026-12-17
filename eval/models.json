@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "description": "Decision models measured by Countercheck and admission-decision-eval. This file is the source of truth for both; admission-decision-eval vendors a copy. It does not control the Countercheck API catalog.",
+  "statuses": {
+    "current": "Served, and should have results in both evaluations.",
+    "superseded": "A newer version is current. Published results stay; no backfill.",
+    "retired": "No longer served under this ID. Published results stay.",
+    "held": "Not to be published yet."
+  },
+  "models": [
+    {
+      "id": "jev-1.14.0",
+      "name": "Jev 1.14",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "systemone",
+      "url": "https://api.typesafe.ai/v1/systemone",
+      "keyEnv": "TYPESAFE_API_KEY",
+      "reports": "jev-1.14.0"
+    },
+    {
+      "id": "jev-1.16.0",
+      "name": "Jev 1.16",
+      "status": "current",
+      "backend": "systemone",
+      "protocol": "systemone",
+      "url": "https://api.typesafe.ai/v1/systemone",
+      "keyEnv": "TYPESAFE_API_KEY",
+      "reports": "jev-1.16.0"
+    },
+
+    {
+      "id": "clef",
+      "name": "Clef",
+      "status": "superseded",
+      "backend": "clef",
+      "protocol": "workers-ai",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/cloudflare/clef",
+      "keyEnv": "CLOUDFLARE_API_TOKEN",
+      "reports": "clef"
+    },
+    {
+      "id": "clef-2",
+      "name": "Clef 2",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "workers-ai",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/cloudflare/clef-2",
+      "keyEnv": "CLOUDFLARE_API_TOKEN",
+      "reports": "clef-2"
+    },
+    {
+      "id": "clef-flash",
+      "name": "Clef Flash",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "workers-ai",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/cloudflare/clef-flash",
+      "keyEnv": "CLOUDFLARE_API_TOKEN",
+      "reports": "clef-flash"
+    },
+    {
+      "id": "clef-omni",
+      "name": "Clef Omni",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "workers-ai",
+      "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/cloudflare/clef-omni",
+      "keyEnv": "CLOUDFLARE_API_TOKEN",
+      "reports": "clef-omni"
+    },
+
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna Decisions",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "openai-decisions",
+      "url": "https://api.openai.com/v1/decisions",
+      "keyEnv": "OPENAI_API_KEY",
+      "reports": "gpt-6-luna"
+    },
+
+    {
+      "id": "microsoft/microsoft-decision-1",
+      "name": "Decision-1",
+      "status": "retired",
+      "backend": "none",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "openrouter": { "providerId": "openrouter-microsoft" }
+    },
+    {
+      "id": "microsoft/microsoft-decision-1.1",
+      "name": "Decision-1.1",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "microsoft/microsoft-decision-1.1-20261117",
+      "openrouter": { "providerId": "openrouter-microsoft" }
+    },
+
+    {
+      "id": "perplexity/pplx-decider-v1.2",
+      "name": "Pplx Decider v1.2",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "perplexity/pplx-decider-v1.2-20261016",
+      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+    },
+    {
+      "id": "perplexity/pplx-decider-flash-v1.2",
+      "name": "Pplx Decider Flash v1.2",
+      "status": "current",
+      "backend": "hosted",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "perplexity/pplx-decider-flash-v1.2-20261016",
+      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+    },
+    {
+      "id": "perplexity/pplx-decider-v1.3:free",
+      "name": "Pplx Decider v1.3",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "perplexity/pplx-decider-v1.3-20261112",
+      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+    },
+    {
+      "id": "perplexity/pplx-decider-flash-v1.3:free",
+      "name": "Pplx Decider Flash v1.3",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "perplexity/pplx-decider-flash-v1.3-20261112",
+      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+    },
+
+    {
+      "id": "google/gemini-decision-1",
+      "name": "Gemini Decision 1",
+      "status": "superseded",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "google/gemini-decision-1-20261111",
+      "openrouter": { "providerId": "openrouter-google", "only": ["Google AI Studio"] }
+    },
+    {
+      "id": "google/gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "google/gemini-decision-2-20261215",
+      "openrouter": { "providerId": "openrouter-google", "only": ["Google AI Studio"] }
+    },
+
+    {
+      "id": "liquid/d1.2",
+      "name": "d1.2",
+      "status": "superseded",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "liquid/d1.2-20261116",
+      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+    },
+    {
+      "id": "liquid/d1.2-ultra",
+      "name": "d1.2-ultra",
+      "status": "superseded",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "liquid/d1.2-ultra-20261116",
+      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+    },
+    {
+      "id": "liquid/d1.3-ultra",
+      "name": "d1.3-ultra",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "liquid/d1.3-ultra-20261130",
+      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+    },
+
+    {
+      "id": "baseten/bison-1",
+      "name": "Bison 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "baseten/bison-1-20261120",
+      "openrouter": { "providerId": "openrouter-baseten", "only": ["BaseTen"] }
+    },
+
+    {
+      "id": "drex-v1.5",
+      "name": "drex-v1.5",
+      "status": "retired",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-v1.5"
+    },
+    {
+      "id": "drex-v2.0",
+      "name": "drex-v2.0",
+      "status": "retired",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-v2.0"
+    },
+    {
+      "id": "drex-max",
+      "name": "drex-max",
+      "status": "retired",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-max"
+    },
+    {
+      "id": "drex-max-v1.1",
+      "name": "drex-max-v1.1",
+      "status": "retired",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-max-v1.1"
+    },
+    {
+      "id": "drex-max-finance",
+      "name": "drex-max-finance",
+      "status": "retired",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-max-finance"
+    },
+    {
+      "id": "drex-max-v2",
+      "name": "drex-max-v2",
+      "status": "current",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-max-v2"
+    },
+
+    {
+      "id": "subq-snap-1.3",
+      "name": "SubQ Snap 1.3",
+      "status": "current",
+      "backend": "systemone",
+      "protocol": "systemone",
+      "url": "https://api.subq.ai/v1/systemone",
+      "keyEnv": "SUBQ_API_KEY",
+      "reports": "subq-snap-1.3"
+    },
+
+    {
+      "id": "fastino/GLiDE",
+      "name": "GLiDE 27B",
+      "status": "held",
+      "backend": "fastino",
+      "protocol": "systemone",
+      "url": "https://api.fastino.ai/v1/systemone",
+      "keyEnv": "FASTINO_API_KEY"
+    }
+  ]
+}
