@@ -11,87 +11,73 @@ right, or decide whether a write should be admitted.
 
 **[Try Countercheck online →](https://countercheck.nicia.ai)** — compare statements in your browser, choose a model, and create an API key. The hosted preview is invitation-only; request access on the site if you haven't been invited.
 
-Start with the **[evaluation approach and results](EVALUATION.md)** if you build or evaluate decision models. You can recompute the published aggregate metrics and analysis offline without provider keys, Cloudflare, or a Countercheck account.
+## Results
 
-Hosted API: [OpenAPI](https://countercheck.nicia.ai/openapi.json) · [health](https://countercheck.nicia.ai/health). Hosting and authentication are separate from the evaluation toolkit.
+Which decision model is best at telling whether two statements contradict each other? Every current hosted model we can call, on the same public pairs, with the same prompt.
 
-The service is not yet qualified for production. The approved beta targets are evaluation gates,
-not measured results: contradiction precision of at least 0.95, recall of at least 0.90, and a
-definitive negative answer for at least 0.85 of clearly non-contradictory pairs, with confidence
-intervals and category-level reporting. See [the design](docs/design.md) for the complete contract
-and release protocol.
+<!-- results:start -->
 
-## Evaluation
+|   # | Model                    | Vendor     | Score, 880 pairs | Score, 688 pairs | p95 ms | Failed calls | In the API |
+| --: | ------------------------ | ---------- | ---------------: | ---------------: | -----: | -----------: | ---------- |
+|   1 | HeyGen Decision 1 Turbo  | HeyGen     |        **0.937** |            0.960 |    901 |            0 |            |
+|   2 | GLiDE 27B                | Fastino    |        **0.934** |            0.947 |    242 |            1 |            |
+|   3 | d1.3-ultra               | Liquid     |        **0.929** |            0.956 |    285 |            0 |            |
+|   4 | HeyGen Decision 1        | HeyGen     |        **0.926** |            0.954 |    802 |            0 |            |
+|   5 | d1.3                     | Liquid     |        **0.926** |            0.930 |    320 |            1 |            |
+|   6 | Pplx Decider v1.2        | Perplexity |        **0.925** |            0.950 |    865 |            3 | Yes        |
+|   7 | Clef 2                   | Cloudflare |        **0.924** |            0.953 |    323 |            0 | Yes        |
+|   8 | Mammoth 1                | Baseten    |        **0.924** |            0.943 |    435 |            0 |            |
+|   9 | drex-max-v1.2            | Nace       |        **0.922** |            0.949 |    409 |            1 |            |
+|  10 | Pplx Decider v1.3        | Perplexity |        **0.922** |            0.939 |    416 |            1 |            |
+|  11 | drex-max-v2              | Nace       |        **0.922** |            0.949 |    436 |            0 |            |
+|  12 | SubQ Snap 1.3            | SubQ       |        **0.916** |            0.932 |    247 |            0 |            |
+|  13 | Groundhog 1              | Baseten    |        **0.911** |            0.945 |    282 |            0 |            |
+|  14 | Elephant 1               | Baseten    |        **0.911** |            0.926 |    330 |            0 |            |
+|  15 | Gemini Decision 2        | Google     |        **0.901** |            0.922 |    258 |            0 |            |
+|  16 | Pplx Decider Flash v1.3  | Perplexity |        **0.899** |            0.905 |    256 |            1 |            |
+|  17 | Span-02                  | Respan     |        **0.895** |            0.913 |    338 |            2 |            |
+|  18 | Morph Reflex             | Morph      |        **0.894** |            0.938 |    283 |            0 |            |
+|  19 | Nemotron 3.5 Decision 8B | NVIDIA     |        **0.890** |            0.927 |    269 |            0 |            |
+|  20 | Pplx Decider Flash v1.2  | Perplexity |        **0.886** |            0.909 |    258 |            2 | Yes        |
+|  21 | Clef Omni                | Cloudflare |        **0.885** |            0.911 |    694 |            1 | Yes        |
+|  22 | Jev 1.14                 | TypeSafe   |        **0.883** |            0.918 |    107 |            0 | Yes        |
+|  23 | Jev 1.16                 | TypeSafe   |        **0.880** |            0.895 |     73 |            0 |            |
+|  24 | Decision-1.1             | Microsoft  |        **0.870** |            0.875 |    313 |            0 | Yes        |
+|  25 | Clef Flash               | Cloudflare |        **0.848** |            0.880 |    261 |            0 | Yes        |
+|  26 | GPT-6 Luna Decisions     | OpenAI     |        **0.795** |            0.797 |    534 |            2 | Yes        |
+|  27 | Joey 1                   | Baseten    |        **0.756** |            0.716 |    276 |            0 |            |
+|  28 | Solar Decide             | Upstage    |        **0.709** |            0.636 |   2881 |          288 |            |
+|  29 | Solar Decide Flash       | Upstage    |        **0.669** |            0.630 |    971 |           12 |            |
 
-**Twenty-six hosted decision models measured as of December 16, 2026**, each on the same 880 public pairs across Wikipedia, science, commercial contracts, business-adjacent language and finance, with one prompt and fixed thresholds. Twenty-three are also measured on a disjoint 688-pair validation cohort. Failed and uncertain results stay in the denominators. Nicia has no commercial relationship with any evaluated model provider.
+<!-- results:end -->
 
-| Status        | Models                                                                                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Viable        | GLiDE 27B, d1.3-ultra, drex-max-finance, Pplx Decider v1.2, Clef 2, drex-max-v2, Pplx Decider v1.3, drex-max-v1.1, Gemini Decision 2, Jev 1.14, Jev 1.16 |
-| Deprioritized | SubQ Snap 1.3, drex-max, Pplx Decider Flash v1.3, Pplx Decider Flash v1.2, Clef Omni, drex-v1.5, drex-v2.0, Clef Flash                                   |
-| Screened out  | Gemini Decision 1, d1.2-ultra, d1.2, Decision-1.1, Clef, Decision-1, GPT-6 Luna Decisions                                                                |
+- **Score** is average precision: how well the model's contradiction probability ranks real contradictions above everything else. 1.0 is perfect. It is macro-averaged over Wikipedia, science, contracts, business-adjacent language and finance (880 pairs), and over a disjoint validation set without finance (688 pairs). It does not depend on a threshold.
+- **p95 ms** is caller-observed latency on the 880 pairs, one call at a time. Models were measured on different days, so treat small differences as noise. **Failed calls** are out of 880.
+- **The top of the table is close.** The first eleven are within 0.015 of each other. HeyGen Decision 1 Turbo has the best score on both sets, at about 900 ms p95; d1.3-ultra is nearly as good at 285 ms. Jev is the fastest at 73–107 ms, about 0.05 behind.
+- **Solar Decide's failures are timeouts.** Calls have a three-second deadline, and its score covers only the calls that finished.
 
-- **No model meets all three quality targets together** on any scorecard, with the shared thresholds or with thresholds fitted per model.
-- **Eight models lead on ranking quality and are not separable:** GLiDE 27B, d1.3-ultra, drex-max-finance, Pplx Decider v1.2, Clef 2, drex-max-v2, Pplx Decider v1.3 and drex-max-v1.1.
-- **Three models were added on December 14–15.** Liquid d1.3-ultra improves significantly on d1.2-ultra and joins the leaders; Nace drex-max-v2 is viable and tied with drex-max-finance on the 880 pairs; SubQ Snap 1.3 completed every call but ranks below the leaders.
-- **Gemini Decision 2 was measured on its release day, December 15.** It ties Decision 1 on ranking at about half the p95 latency (258 ms on the 880 pairs), and stays viable for speed rather than quality.
-- **Clef 2 replaced Clef in the API on December 11, its release day.** It joins the leaders, ranks contracts best of any model in both cohorts and completed every call; it is weaker on Wikipedia.
-- **Pplx Decider v1.3 and Flash v1.3 tie their v1.2 predecessors** in both cohorts. They were measured through OpenRouter's `:free` variants, the only v1.3 endpoints listed so far, and are evaluation-only.
-- **Jev is the fastest route.** 1.16, measured December 16, runs at 73 ms p95 on the 880 pairs (1.14: 107 ms) but does not rank better and clears more true contradictions at the shipped thresholds (28% against 20%). The API stays on 1.14. [Read the write-up](docs/evaluations/jev-1.16-2026-12-16.md).
-- **Gemini Decision 1 was measured on its release day and lands mid-field:** mid-field on ranking, best on science, and set aside because drex-max-finance ranks better in both cohorts at lower latency.
-- **Liquid d1.2 and d1.2-ultra rank with Jev 1.14 and are screened out** behind drex-max-finance; ultra does not rank better than d1.2.
-- **Fitted thresholds help but do not close the gap.** The best validated results are 96.7% precision / 69.8% recall / 70.6% negative coverage (drex-max-finance) and 96.0 / 67.5 / 74.2 (Pplx Decider v1.2); their difference is within its paired interval.
-- **Decision-1.1 replaced Decision-1 in the API on November 22.** It ranks above Decision-1 in both cohorts without a significant macro difference, with lower p95 latency in both, and is screened out behind drex-max-finance.
-- **The API catalog trails the measurements.** Three of the eight selectable models are viable; GLiDE, Jev 1.16, Nace Drex, SubQ Snap 1.3, both Gemini Decision models, the v1.3 Deciders and the Liquid models are evaluation-only.
+**Go deeper:** [per-domain precision and recall](EVALUATION.md#results-by-domain) · [which differences are significant](EVALUATION.md#the-field-today) · [method and limitations](EVALUATION.md) · [the same models on a write-admission task](https://github.com/nicia-ai/admission-decision-eval#results)
 
-A status comes from the [viability screen](eval/results/model-screen-2026-12-16/README.md): a paired comparison of ranking quality and latency across both cohorts. It directs evaluation effort and changes nothing in the API. These are native public labels, development data and one pass per model, not human-adjudicated service-contract results.
+These are native public labels, development data and one pass per model. Nicia has no commercial relationship with any evaluated model provider.
 
-Read **[the evaluation page](EVALUATION.md)** for the full field table, results by domain, fitted-threshold results, method, limitations, and how the study evolved. It also covers [adding or re-measuring a model](EVALUATION.md#add-or-re-measure-a-model), which takes one runner, one archiver and one screen. The 204-item human labelling packet is prepared, not yet labelled.
+## Reproduce or extend
 
-Verify the published numbers using only Python and committed artifacts:
-
-```sh
-python3 -B scripts/verify-eval-release.py
-python3 -B scripts/verify-calibration-followup.py
-python3 -B scripts/compare-nace.py --verify eval/results/nace-2026-11-06
-python3 -B scripts/analyze-nace-calibration.py --archive eval/results/nace-calibration-2026-11-06
-python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-1-archive-880-2026-11-11
-python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-1-validation-688-2026-11-11
-python3 -B scripts/archive-measurement.py --verify eval/results/pplx-decider-v1.3-free-archive-880-2026-11-14
-python3 -B scripts/archive-measurement.py --verify eval/results/pplx-decider-flash-v1.3-free-archive-880-2026-11-15
-python3 -B scripts/archive-measurement.py --verify eval/results/pplx-decider-v1.3-free-validation-688-2026-11-16
-python3 -B scripts/archive-measurement.py --verify eval/results/pplx-decider-flash-v1.3-free-validation-688-2026-11-17
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.2-archive-880-2026-11-17
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.2-ultra-archive-880-2026-11-17
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.2-validation-688-2026-11-17
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.2-ultra-validation-688-2026-11-17
-python3 -B scripts/archive-measurement.py --verify eval/results/microsoft-decision-1.1-archive-880-2026-11-22
-python3 -B scripts/archive-measurement.py --verify eval/results/microsoft-decision-1.1-validation-688-2026-11-22
-python3 -B scripts/archive-measurement.py --verify eval/results/clef-2-archive-880-2026-12-11
-python3 -B scripts/archive-measurement.py --verify eval/results/clef-2-validation-688-2026-12-11
-python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v2-archive-880-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v2-validation-688-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/subq-snap-1.3-archive-880-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/subq-snap-1.3-validation-688-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-ultra-archive-880-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-ultra-validation-688-2026-12-14
-python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-2-archive-880-2026-12-15
-python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-2-validation-688-2026-12-15
-python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-archive-880-2026-12-16
-python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-validation-688-2026-12-16
-python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-16
-```
-
-To exercise the runner without credentials or model calls:
+Every number above recomputes offline from committed artifacts, with no keys or model calls:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm eval:smoke
+python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-16b
+for archive in eval/results/*-archive-880-2026-12-16 eval/results/*-validation-688-2026-12-16; do
+  python3 -B scripts/archive-measurement.py --verify "$archive"
+done
 ```
 
-To run new experiments, see [bounded live runs](EVALUATION.md#run-a-new-evaluation), [custom scorer replay](EVALUATION.md#evaluate-your-own-model), the [runner reference](eval/README.md), and [business dataset preparation](eval/business/README.md). Each provider requires your own credentials; HTTPS-provider evaluations do not require a Nicia account. Live calls need explicit opt-in and call/spend reservations. Unknown billed cost is not reported as zero.
+See [all verification commands](EVALUATION.md#verify-the-published-numbers-offline), [how to add or re-measure a model](EVALUATION.md#add-or-re-measure-a-model), and [how to evaluate your own model](EVALUATION.md#evaluate-your-own-model).
 
-The [earlier profile-regression investigation](docs/evaluations/profile-regression-diagnosis.md), [controlled iterations](eval/results/quality-iterations-2026-11-03/README.md), and [offline DeBERTa baseline](eval/results/deberta-dev-2026-11-03/README.md) retain useful negative results and distinct training/coverage disclosures. The historical request-level admission benchmark is a different task and is not pair-level contradiction gold. None of these runs certifies production capacity or the service's human-adjudicated release gate.
+The service is not yet qualified for production. The beta targets are contradiction precision of at
+least 0.95, recall of at least 0.90, and a definitive negative answer for at least 0.85 of clearly
+non-contradictory pairs, and no measured model meets all three. See [the design](docs/design.md).
+
+Hosted API: [OpenAPI](https://countercheck.nicia.ai/openapi.json) · [health](https://countercheck.nicia.ai/health).
 
 ## Dashboard beta
 

@@ -1,0 +1,10 @@
+{
+  "README.md": "c5b340c27934403e7fe3da1d5c02761166b18eeba4a14ecd7b9caca68d51a0e7",
+  "execution-sources.json.gz": "35837f0985e2f13505bbba4f8c51eff5735a657a8f73e53fa87a670dbcd9297c",
+  "http-status.json": "c4f4480997cf4e966e056bd3dcac4380fbfcac17120d6057ad18840004cefd7c",
+  "integration-probe.json": "5a6901f7022ba7b76f8dd00247e84940629cbf4b3681f92fc5e33a32a6a9f08c",
+  "observations.redacted.jsonl.gz": "916aeee1dc8e912f5b248d70106fe6df10387401bb5f0ee387d00d7d8de76a40",
+  "original-artifact-sha256.json": "0e28194ea91f41c0a61a7e737618b57e79148abaa36b51d0d5d96ece6a0df1a9",
+  "protocol.json": "6840764a13aa7450a38ce97f1d01b2d1b74fefd8cb058f6b48500cf53777902e",
+  "summary.json": "d21ef326b1dd398f50b02a50aca7823ecd87e5f278105b87f737494336cc21a4"
+}
