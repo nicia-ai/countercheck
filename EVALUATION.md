@@ -1,8 +1,8 @@
 # Evaluating contradiction detection with decision models
 
-Status: twenty-six hosted decision models measured as of December 16, 2026. This is a reproducible research benchmark, not a production qualification or an official dataset leaderboard submission.
+Status: thirty-nine hosted decision models measured as of December 16, 2026. This is a reproducible research benchmark, not a production qualification or an official dataset leaderboard submission.
 
-Countercheck evaluates a specific job: given a claim and a supplied comparison text, identify whether they make incompatible assertions under overlapping conditions. Every model receives the same prompt, the same 880 public pairs across five domains, and the same fixed decision thresholds; twenty-three of the twenty-six are also measured on a disjoint 688-pair validation cohort. You can inspect and verify every number here without a Countercheck account, model credentials, Cloudflare access, or the original finance documents.
+Countercheck evaluates a specific job: given a claim and a supplied comparison text, identify whether they make incompatible assertions under overlapping conditions. Every model receives the same prompt, the same 880 public pairs across five domains, and the same fixed decision thresholds; thirty-six of the thirty-nine are also measured on a disjoint 688-pair validation cohort. You can inspect and verify every number here without a Countercheck account, model credentials, Cloudflare access, or the original finance documents.
 
 **Disclosure:** Nicia has no commercial relationship with any evaluated model provider.
 
@@ -28,53 +28,64 @@ The application targets are contradiction precision of at least 95%, recall of a
 
 The table ranks models by how well their raw contradiction score separates native contradictions from everything else: average precision, macro-averaged over the scorecards of each cohort. This does not depend on where the decision threshold sits. Latency is the p95 of completed calls in one sequential pass.
 
-| Model                   | Vendor     | Status        | Macro AP, 880 pairs | Macro AP, 688 validation | p95 ms, 880 / 688 | Errors, 880 / 688 | In the API |
-| ----------------------- | ---------- | ------------- | ------------------: | -----------------------: | ----------------: | ----------------: | ---------- |
-| GLiDE 27B               | Fastino    | Viable        |               0.934 |                    0.947 |        242 / 2129 |            1 / 75 | No         |
-| d1.3-ultra              | Liquid     | Viable        |               0.929 |                    0.956 |         285 / 302 |             0 / 0 | No         |
-| drex-max-finance        | Nace       | Viable        |               0.926 |                    0.958 |         305 / 314 |             5 / 1 | No         |
-| Pplx Decider v1.2       | Perplexity | Viable        |               0.925 |                    0.950 |         865 / 688 |             3 / 0 | Yes        |
-| Clef 2                  | Cloudflare | Viable        |               0.924 |                    0.953 |         323 / 297 |             0 / 0 | Yes        |
-| drex-max-v2             | Nace       | Viable        |               0.922 |                    0.949 |         436 / 341 |             0 / 1 | No         |
-| Pplx Decider v1.3       | Perplexity | Viable        |               0.922 |                    0.939 |         416 / 904 |             1 / 0 | No         |
-| drex-max-v1.1           | Nace       | Viable        |               0.918 |                        — |           332 / — |             1 / — | No         |
-| Gemini Decision 2       | Google     | Viable        |               0.901 |                    0.922 |         258 / 212 |             0 / 1 | No         |
-| Jev 1.14                | TypeSafe   | Viable        |               0.883 |                    0.918 |         107 / 180 |             0 / 0 | Yes        |
-| Jev 1.16                | TypeSafe   | Viable        |               0.880 |                    0.895 |           73 / 70 |             0 / 0 | No         |
-| SubQ Snap 1.3           | SubQ       | Deprioritized |               0.916 |                    0.932 |         247 / 235 |             0 / 0 | No         |
-| drex-max                | Nace       | Deprioritized |               0.908 |                    0.940 |        199 / 1515 |             1 / 3 | No         |
-| Pplx Decider Flash v1.3 | Perplexity | Deprioritized |               0.899 |                    0.905 |         256 / 347 |             1 / 0 | No         |
-| Pplx Decider Flash v1.2 | Perplexity | Deprioritized |               0.886 |                    0.909 |         258 / 240 |             2 / 0 | Yes        |
-| Clef Omni               | Cloudflare | Deprioritized |               0.885 |                    0.911 |         694 / 146 |             1 / 0 | Yes        |
-| drex-v1.5               | Nace       | Deprioritized |               0.871 |                        — |           249 / — |             0 / — | No         |
-| drex-v2.0               | Nace       | Deprioritized |               0.869 |                        — |           288 / — |             2 / — | No         |
-| Clef Flash              | Cloudflare | Deprioritized |               0.848 |                    0.880 |         261 / 520 |             0 / 0 | Yes        |
-| Gemini Decision 1       | Google     | Screened out  |               0.894 |                    0.918 |         541 / 509 |             1 / 1 | No         |
-| d1.2-ultra              | Liquid     | Screened out  |               0.891 |                    0.913 |        384 / 1153 |             0 / 0 | No         |
-| d1.2                    | Liquid     | Screened out  |               0.887 |                    0.919 |         467 / 392 |             0 / 0 | No         |
-| Decision-1.1            | Microsoft  | Screened out  |               0.870 |                    0.875 |         313 / 320 |             0 / 4 | Yes        |
-| Clef                    | Cloudflare | Screened out  |               0.866 |                    0.896 |         787 / 579 |             1 / 0 | No         |
-| Decision-1              | Microsoft  | Screened out  |               0.852 |                    0.842 |         403 / 334 |             0 / 0 | No         |
-| GPT-6 Luna Decisions    | OpenAI     | Screened out  |               0.795 |                    0.797 |         534 / 412 |             2 / 0 | Yes        |
+<!-- field:start -->
 
-**Status** comes from the [viability screen](eval/results/model-screen-2026-12-16/README.md), which decides where further evaluation effort goes. A model is _screened out_ when another model ranks contradictions better in both cohorts (paired source-group 95% interval on macro average precision above zero, and never significantly worse on a single scorecard) at no higher p95 latency in either. It is _deprioritized_ when that quality gap holds but is measured in one cohort only, or the latency ordering flips between cohorts. Everything else is _viable_. A status describes one measured model version under the current prompt; it is not a verdict on a vendor, and it changes nothing in the API. The two v1.3 rows were measured through OpenRouter's zero-priced `:free` variants (`perplexity/pplx-decider-v1.3:free`, `perplexity/pplx-decider-flash-v1.3:free`), the only v1.3 endpoints listed through November 17; every completed call reported the dated `-20261112` snapshot. Decision-1.1 replaced Decision-1 in the API on November 22, and Clef 2 replaced Clef on December 11; the Decision-1 and Clef rows are the retired versions. Clef 2 reports `clef-2` with no dated snapshot or revision, like the other Clef routes, so its row describes the Workers AI model as served on December 11.
+| Model                    | Vendor     | Status        | Macro AP, 880 pairs | Macro AP, 688 validation | p95 ms, 880 / 688 | Errors, 880 / 688 | In the API |
+| ------------------------ | ---------- | ------------- | ------------------: | -----------------------: | ----------------: | ----------------: | ---------- |
+| HeyGen Decision 1 Turbo  | HeyGen     | Viable        |               0.937 |                    0.960 |         901 / 845 |             0 / 0 | No         |
+| GLiDE 27B                | Fastino    | Viable        |               0.934 |                    0.947 |        242 / 2129 |            1 / 75 | No         |
+| d1.3-ultra               | Liquid     | Viable        |               0.929 |                    0.956 |         285 / 302 |             0 / 0 | No         |
+| drex-max-finance         | Nace       | Viable        |               0.926 |                    0.958 |         305 / 314 |             5 / 1 | No         |
+| HeyGen Decision 1        | HeyGen     | Viable        |               0.926 |                    0.954 |         802 / 513 |             0 / 0 | No         |
+| d1.3                     | Liquid     | Viable        |               0.926 |                    0.930 |         320 / 351 |             1 / 0 | No         |
+| Pplx Decider v1.2        | Perplexity | Viable        |               0.925 |                    0.950 |         865 / 688 |             3 / 0 | Yes        |
+| Clef 2                   | Cloudflare | Viable        |               0.924 |                    0.953 |         323 / 297 |             0 / 0 | Yes        |
+| Mammoth 1                | Baseten    | Viable        |               0.924 |                    0.943 |         435 / 298 |             0 / 0 | No         |
+| drex-max-v1.2            | Nace       | Viable        |               0.922 |                    0.949 |         409 / 392 |             1 / 0 | No         |
+| Pplx Decider v1.3        | Perplexity | Viable        |               0.922 |                    0.939 |         416 / 904 |             1 / 0 | No         |
+| drex-max-v2              | Nace       | Viable        |               0.922 |                    0.949 |         436 / 341 |             0 / 1 | No         |
+| drex-max-v1.1            | Nace       | Viable        |               0.918 |                        — |           332 / — |             1 / — | No         |
+| Groundhog 1              | Baseten    | Viable        |               0.911 |                    0.945 |         282 / 286 |             0 / 0 | No         |
+| Gemini Decision 2        | Google     | Viable        |               0.901 |                    0.922 |         258 / 212 |             0 / 1 | No         |
+| Morph Reflex             | Morph      | Viable        |               0.894 |                    0.938 |         283 / 254 |             0 / 0 | No         |
+| Nemotron 3.5 Decision 8B | NVIDIA     | Viable        |               0.890 |                    0.927 |         269 / 219 |             0 / 0 | No         |
+| Jev 1.14                 | TypeSafe   | Viable        |               0.883 |                    0.918 |         107 / 180 |             0 / 0 | Yes        |
+| Jev 1.16                 | TypeSafe   | Viable        |               0.880 |                    0.895 |           73 / 70 |             0 / 0 | No         |
+| SubQ Snap 1.3            | SubQ       | Deprioritized |               0.916 |                    0.932 |         247 / 235 |             0 / 0 | No         |
+| Elephant 1               | Baseten    | Deprioritized |               0.911 |                    0.926 |         330 / 269 |             0 / 0 | No         |
+| drex-max                 | Nace       | Deprioritized |               0.908 |                    0.940 |        199 / 1515 |             1 / 3 | No         |
+| Pplx Decider Flash v1.3  | Perplexity | Deprioritized |               0.899 |                    0.905 |         256 / 347 |             1 / 0 | No         |
+| Pplx Decider Flash v1.2  | Perplexity | Deprioritized |               0.886 |                    0.909 |         258 / 240 |             2 / 0 | Yes        |
+| Clef Omni                | Cloudflare | Deprioritized |               0.885 |                    0.911 |         694 / 146 |             1 / 0 | Yes        |
+| drex-v1.5                | Nace       | Deprioritized |               0.871 |                        — |           249 / — |             0 / — | No         |
+| drex-v2.0                | Nace       | Deprioritized |               0.869 |                        — |           288 / — |             2 / — | No         |
+| Span-02                  | Respan     | Screened out  |               0.895 |                    0.913 |         338 / 377 |             2 / 2 | No         |
+| Gemini Decision 1        | Google     | Screened out  |               0.894 |                    0.918 |         541 / 509 |             1 / 1 | No         |
+| d1.2-ultra               | Liquid     | Screened out  |               0.891 |                    0.913 |        384 / 1153 |             0 / 0 | No         |
+| d1.2                     | Liquid     | Screened out  |               0.887 |                    0.919 |         467 / 392 |             0 / 0 | No         |
+| Decision-1.1             | Microsoft  | Screened out  |               0.870 |                    0.875 |         313 / 320 |             0 / 4 | Yes        |
+| Clef                     | Cloudflare | Screened out  |               0.866 |                    0.896 |         787 / 579 |             1 / 0 | No         |
+| Decision-1               | Microsoft  | Screened out  |               0.852 |                    0.842 |         403 / 334 |             0 / 0 | No         |
+| Clef Flash               | Cloudflare | Screened out  |               0.848 |                    0.880 |         261 / 520 |             0 / 0 | Yes        |
+| GPT-6 Luna Decisions     | OpenAI     | Screened out  |               0.795 |                    0.797 |         534 / 412 |             2 / 0 | Yes        |
+| Joey 1                   | Baseten    | Screened out  |               0.756 |                    0.716 |         276 / 267 |             0 / 0 | No         |
+| Solar Decide             | Upstage    | Screened out  |               0.709 |                    0.636 |       2881 / 2666 |         288 / 186 | No         |
+| Solar Decide Flash       | Upstage    | Screened out  |               0.669 |                    0.630 |        971 / 1191 |            12 / 9 | No         |
+
+<!-- field:end -->
+
+**Status** comes from the [viability screen](eval/results/model-screen-2026-12-16b/README.md), which decides where further evaluation effort goes. A model is _screened out_ when another model ranks contradictions better in both cohorts (paired source-group 95% interval on macro average precision above zero, and never significantly worse on a single scorecard) at no higher p95 latency in either. It is _deprioritized_ when that quality gap holds but is measured in one cohort only, or the latency ordering flips between cohorts. Everything else is _viable_. A status describes one measured model version under the current prompt; it is not a verdict on a vendor, and it changes nothing in the API. The two v1.3 rows were measured through OpenRouter's zero-priced `:free` variants (`perplexity/pplx-decider-v1.3:free`, `perplexity/pplx-decider-flash-v1.3:free`), the only v1.3 endpoints listed through November 17; every completed call reported the dated `-20261112` snapshot. Decision-1.1 replaced Decision-1 in the API on November 22, and Clef 2 replaced Clef on December 11; the Decision-1 and Clef rows are the retired versions. Clef 2 reports `clef-2` with no dated snapshot or revision, like the other Clef routes, so its row describes the Workers AI model as served on December 11.
 
 What the field looks like:
 
-1. **Eight models lead on ranking and the screen cannot separate them.** GLiDE 27B, d1.3-ultra, drex-max-finance, Pplx Decider v1.2, Clef 2, drex-max-v2, Pplx Decider v1.3 and drex-max-v1.1 sit within 0.016 macro average precision of each other on the 880 pairs, and none dominates another. drex-max-v1.1 has no validation run yet.
-2. **Clef 2, released December 11 and measured the same day, joins the leaders and ranks contracts best of any model.** Its macro average precision is 0.924 on the 880 pairs and 0.953 on validation, tied with drex-max-finance (−0.003 [−0.024, 0.017] and −0.005 [−0.027, 0.020]) and the other leaders. Its contract average precision, 0.939 and 0.985, is the highest in both cohorts, and at the shared cutoff it reaches 61.5% contract recall at 100% precision with 90.2% clear-negative coverage on the 880 pairs. Wikipedia is its weak scorecard (0.820 average precision, 11 false clears on the 880 pairs): GLiDE, both full Deciders and drex-max-v1.1 rank Wikipedia significantly better on the 880 pairs, as does drex-max-finance on validation. It ranks better than the original Clef in both cohorts (+0.058 [0.033, 0.083] and +0.057 [0.028, 0.089]) and better than Jev 1.14 (+0.041 [0.007, 0.069] and +0.035 [0.009, 0.066]); Jev stays viable because it is faster. Clef 2 completed all 1,568 calls, at 323 and 297 ms p95. Adding it changed no other model's status, and it replaced Clef in the API the same day.
-3. **d1.3-ultra, listed on OpenRouter with a `-20261130` snapshot, joins the leaders and is the first Liquid model that does.** It ranks above d1.2-ultra by +0.037 [0.014, 0.065] and +0.042 [0.020, 0.066] macro average precision and is tied with drex-max-finance (+0.001 [−0.014, 0.018] and −0.003 [−0.024, 0.019]). Its contract average precision (0.932 on the 880 pairs) is second only to Clef 2; Wikipedia is its weak scorecard (0.848 and 11 false clears). Its first validation run stopped on a single HTTP 429 and is not archived; the measured result is a fresh run with 250 ms pacing between call starts, which sits outside measured latency.
-4. **drex-max-v2, active on Nace since December 11, is viable and not distinguishable from drex-max-finance on the 880 pairs.** The difference is −0.005 [−0.017, 0.005] there and −0.009 [−0.019, −0.000] on validation, where it ranks marginally lower. It lost one validation call. Nace now forwards drex-max, drex-max-v1.1 and the other earlier IDs to drex-max-v1.2, which was never measured, so those rows describe models that no longer have a fleet of their own.
-5. **SubQ Snap 1.3 completed every call and ranks below the leaders.** GLiDE ranks above it by 0.019 [0.005, 0.036] and 0.015 [0.002, 0.032] macro average precision, so the screen deprioritizes it. At the shared cutoff it reaches 57.7% contract recall at 93.8% precision and 90.9% finance recall, with p95 latency of 247 and 235 ms.
-6. **Gemini Decision 2, released December 15 and measured the same day, halves Decision 1's latency without ranking better.** Macro average precision is +0.005 [−0.014, 0.023] against Decision 1 on the 880 pairs and +0.004 [−0.023, 0.028] on validation, and p95 latency is 258 and 212 ms against 541 and 509 in Decision 1's earlier passes. drex-max-finance, d1.3-ultra and Clef 2 rank above it in both cohorts, but it is faster than each, so the screen keeps it viable for speed. It has the highest finance recall at the shared cutoff (93.2%, at 95.3% precision); Wikipedia is its weak scorecard, with 21.1% recall and 17 false clears on the 880 pairs. It lost one validation call.
-7. **Pplx Decider v1.3, released November 12, ties v1.2 rather than improving on it.** v1.2 is ahead by +0.003 [−0.008, 0.015] macro average precision on the 880 pairs and +0.011 [−0.002, 0.023] on validation; neither interval excludes zero. v1.3 is more conservative at the shared cutoff (12.5% validation science recall at 100% precision). Flash v1.3 is likewise indistinguishable from Flash v1.2 (+0.012 [−0.002, 0.030] and −0.004 [−0.018, 0.011]) and ranks below full v1.3 in both cohorts.
-8. **Jev is the fastest route by a wide margin, and 1.16 is faster again without ranking better.** Jev 1.16, measured December 16, ran at 73 and 70 ms p95 against 107 and 180 in 1.14's earlier passes, and both completed every call. Its macro average precision is −0.003 [−0.028, 0.014] against 1.14 on the 880 pairs and −0.023 [−0.049, −0.000] on validation. At the shared cutoff it makes about as many contradiction calls and clears more negatives (95.0% and 97.9% against 90.7% and 94.1%), but it also clears more true contradictions: 28.0% and 28.3% of them against 20.4% and 19.3%. A same-day re-run of 1.14 on the same pairs reproduces the gap (+7.9 points [3.7, 12.4] and +9.4 [4.7, 14.4]), and most of it closes with a lower clear cutoff; see the [Jev 1.16 write-up](docs/evaluations/jev-1.16-2026-12-16.md). Thresholds chosen for 1.14 should not be assumed to hold for it. Both rank below the leaders and stay in focus for speed.
-9. **Gemini Decision 1, released November 11 and measured the same day, lands mid-field.** It lands mid-field on the 880 pairs and has the best science F1 of any model (69.6%), but trails the leaders on Wikipedia and contracts. drex-max-finance ranks better in both cohorts (+0.032 [0.012, 0.055] and +0.040 [0.009, 0.072] macro average precision) at a lower p95, so the screen sets it aside. Its latency was measured five days after the Nace runs, so that ordering is the weaker half of the evidence.
-10. **Liquid d1.2 and d1.2-ultra, released November 16, rank with Jev 1.14 and are screened out.** Neither is distinguishable from Jev in either cohort, and drex-max-finance ranks better than each in both (+0.035 to +0.045 macro average precision, every interval above zero) at a lower p95. Ultra does not rank better than d1.2: base d1.2 is significantly better on business-adjacent text in the 880 pairs and on Wikipedia in validation. Both are the most conservative models at the shared cutoff (18.3% Wikipedia recall on the 880 pairs) and completed all 3,136 calls.
-11. **Decision-1.1, which replaced Decision-1 in the API on November 22, improves on it without leaving the screened-out group.** Its macro average precision is +0.018 [−0.014, 0.045] higher on the 880 pairs and +0.033 [−0.001, 0.068] on validation; neither interval excludes zero, though it ranks significantly better on Wikipedia in the 880 pairs and on science in validation. It is more conservative at the shared cutoff, trading Decision-1's contract recall (65.4% at 58.6% precision) for 46.2% at 80.0%. drex-max-finance ranks better in both cohorts (+0.057 [0.029, 0.090] and +0.083 [0.044, 0.126]) at a lower p95, so the screen sets it aside; Jev 1.14 also ranks better on validation (+0.043 [0.013, 0.075]). It lost four of 688 validation calls to the deadline.
-12. **Reliability separates otherwise close models.** GLiDE lost 75 of 688 validation calls to the three-second deadline after losing one of 880 in the first run. No other model lost more than five calls in a cohort.
-13. **The API catalog trails the measurements.** Of the eight models callers can select, Jev 1.14, Pplx Decider v1.2 and Clef 2 are viable and two are screened out. GLiDE, Jev 1.16, the Nace models, SubQ Snap 1.3, both Gemini Decision models, the v1.3 Deciders and the Liquid models are measured through evaluation adapters only.
-14. **Thresholds move results as much as model choice does.** Two models with nearly equal ranking quality can differ by twenty points of F1 at the shared cutoff, and a large coverage gap between two leaders mostly closes once each gets its own thresholds. Read the domain tables below as "this model at this operating point".
+1. **The top of the field is close.** Eleven current models sit within 0.015 macro average precision of each other on the 880 pairs: HeyGen Decision 1 Turbo, GLiDE 27B, d1.3-ultra, HeyGen Decision 1, d1.3, Pplx Decider v1.2, Clef 2, Mammoth 1, drex-max-v1.2, Pplx Decider v1.3 and drex-max-v2. Point-estimate order among them should not be read as a ranking; the [screen](eval/results/model-screen-2026-12-16b/README.md) has the paired comparisons.
+2. **HeyGen Decision 1 Turbo has the highest score in both cohorts**, 0.937 and 0.960, with no failed calls in 1,568. It is also among the slower models, at 901 and 845 ms p95. It has the best contract average precision (0.939, level with Clef 2), and the two HeyGen models have the highest contract recall at the shared cutoff.
+3. **Among the leaders, latency differs by more than quality does.** d1.3-ultra (285 / 302 ms p95), d1.3 (320 / 351) and Clef 2 (323 / 297) are about a third of the HeyGen models' latency for a difference of roughly 0.01 on the 880 pairs.
+4. **drex-max-v1.2 is now measured directly** and matches drex-max-v2 to three decimals in both cohorts. Nace forwards several earlier IDs to it, so the rows for drex-max, drex-max-v1.1 and drex-max-finance describe models that can no longer be called.
+5. **Jev is the fastest route by a wide margin**, at 107 ms p95 for 1.14 and 73 ms for 1.16, and ranks about 0.05 below the top. 1.16 does not rank better than 1.14 and clears more true contradictions at the shipped thresholds; see the [Jev 1.16 write-up](docs/evaluations/jev-1.16-2026-12-16.md).
+6. **Reliability separates a few models sharply.** Solar Decide lost 288 of 880 and 186 of 688 calls, all to the three-second deadline, so its scores describe only the calls that finished in time. GLiDE lost 75 of 688 validation calls the same way, and Solar Decide Flash 12 and 9. Most models lost two or fewer calls per cohort.
+7. **The API catalog trails the measurements.** Eight models are selectable; most of the top of this table is measured through evaluation adapters only. A screen result changes nothing in the API.
+8. **Thresholds move results as much as model choice does.** Two models with nearly equal ranking quality can differ by twenty points of F1 at the shared cutoff. Read the domain tables below as "this model at this operating point".
 
 These rankings use each dataset's native labels, public development data, and a single pass per model. The screening rule was written after the first fourteen results were visible. Each new model's latency comes from a later pass than the models it is ranked against. [Study limitations](#study-limitations-and-dataset-reuse) lists what that does and does not support.
 
@@ -82,71 +93,105 @@ These rankings use each dataset's native labels, public development data, and a 
 
 Each cell is **precision / recall / clear-negative coverage**, in percent, on the 880 pairs under the shipped policy: contradiction at P ≥ 0.8, clear at P(contradiction) ≤ 0.2 with at least 0.8 support, otherwise uncertain. Errors and uncertain answers count against recall and coverage. Rows follow the order of the field table.
 
-| Model                   | Wikipedia (VitaminC) |  Science (SciFact) | Contracts (ContractNLI) | Business-adjacent (MultiNLI) |   Finance (FinDVer) |
-| ----------------------- | -------------------: | -----------------: | ----------------------: | ---------------------------: | ------------------: |
-| GLiDE 27B               |   97.1 / 47.9 / 85.3 | 93.3 / 39.4 / 78.9 |      93.3 / 53.8 / 71.1 |           97.7 / 62.7 / 82.7 | 100.0 / 90.9 / 81.6 |
-| d1.3-ultra              |   96.9 / 43.7 / 69.8 | 93.3 / 39.4 / 61.7 |     100.0 / 50.0 / 71.1 |           97.4 / 55.2 / 63.2 | 100.0 / 86.4 / 71.1 |
-| drex-max-finance        |   90.2 / 52.1 / 79.1 | 93.5 / 40.8 / 48.4 |     100.0 / 46.2 / 61.8 |           94.5 / 77.6 / 65.4 | 100.0 / 88.6 / 84.2 |
-| Pplx Decider v1.2       |   94.6 / 49.3 / 79.8 | 93.9 / 43.7 / 53.9 |      93.3 / 53.8 / 54.9 |           97.8 / 67.2 / 60.2 | 100.0 / 86.4 / 81.6 |
-| Clef 2                  |   83.3 / 49.3 / 73.6 | 91.7 / 46.5 / 56.2 |     100.0 / 61.5 / 90.2 |           94.5 / 77.6 / 75.9 | 100.0 / 52.3 / 60.5 |
-| drex-max-v2             |   97.1 / 46.5 / 79.1 | 92.3 / 33.8 / 43.8 |     100.0 / 46.2 / 49.7 |           97.9 / 68.7 / 63.9 | 100.0 / 88.6 / 78.9 |
-| Pplx Decider v1.3       |  100.0 / 38.0 / 74.4 | 91.7 / 31.0 / 52.3 |      92.3 / 46.2 / 55.5 |          100.0 / 52.2 / 69.9 | 100.0 / 88.6 / 68.4 |
-| drex-max-v1.1           |  100.0 / 40.8 / 77.5 | 92.0 / 32.4 / 27.3 |     100.0 / 38.5 / 35.3 |          100.0 / 58.2 / 59.4 | 100.0 / 86.4 / 71.1 |
-| Gemini Decision 2       |   93.8 / 21.1 / 79.8 | 93.9 / 43.7 / 69.5 |      78.9 / 57.7 / 67.1 |          100.0 / 49.3 / 72.9 |  95.3 / 93.2 / 63.2 |
-| Jev 1.14                |   90.3 / 39.4 / 79.1 | 94.6 / 49.3 / 82.0 |      86.7 / 50.0 / 64.2 |          100.0 / 58.2 / 81.2 | 100.0 / 81.8 / 71.1 |
-| Jev 1.16                |   96.6 / 39.4 / 86.0 | 92.6 / 35.2 / 86.7 |      85.7 / 69.2 / 76.3 |           97.6 / 59.7 / 86.5 |  97.6 / 90.9 / 78.9 |
-| SubQ Snap 1.3           |   94.6 / 49.3 / 81.4 | 93.1 / 38.0 / 68.8 |      93.8 / 57.7 / 72.3 |           95.7 / 65.7 / 85.0 | 100.0 / 90.9 / 76.3 |
-| drex-max                |   97.4 / 53.5 / 82.2 | 93.1 / 38.0 / 57.0 |      87.5 / 53.8 / 54.3 |           97.7 / 64.2 / 75.9 | 100.0 / 84.1 / 89.5 |
-| Pplx Decider Flash v1.3 |   93.9 / 43.7 / 72.1 | 93.1 / 38.0 / 39.1 |     100.0 / 38.5 / 34.1 |          100.0 / 61.2 / 62.4 | 100.0 / 54.5 / 84.2 |
-| Pplx Decider Flash v1.2 |   85.4 / 49.3 / 64.3 | 93.1 / 38.0 / 21.1 |     100.0 / 26.9 / 26.6 |           97.6 / 61.2 / 50.4 | 100.0 / 56.8 / 76.3 |
-| Clef Omni               |   65.6 / 29.6 / 58.1 | 94.7 / 50.7 / 59.4 |      92.9 / 50.0 / 47.4 |           97.4 / 55.2 / 52.6 | 100.0 / 18.2 / 76.3 |
-| drex-v1.5               |   80.9 / 53.5 / 78.3 | 90.0 / 50.7 / 87.5 |      81.8 / 34.6 / 71.7 |           97.3 / 53.7 / 84.2 | 100.0 / 68.2 / 89.5 |
-| drex-v2.0               |   83.3 / 42.3 / 51.2 | 92.9 / 36.6 / 34.4 |      88.9 / 30.8 / 37.0 |          100.0 / 52.2 / 49.6 | 100.0 / 38.6 / 60.5 |
-| Clef Flash              |   66.7 / 16.9 / 29.5 | 93.9 / 43.7 / 22.7 |     100.0 / 34.6 / 15.0 |          100.0 / 46.3 / 41.4 | 100.0 / 25.0 / 36.8 |
-| Gemini Decision 1       |   80.6 / 40.8 / 61.2 | 95.1 / 54.9 / 64.8 |      82.4 / 53.8 / 56.6 |           95.3 / 61.2 / 60.9 |  97.4 / 86.4 / 81.6 |
-| d1.2-ultra              |  100.0 / 18.3 / 56.6 | 94.4 / 23.9 / 44.5 |     100.0 / 34.6 / 26.6 |          100.0 / 32.8 / 53.4 | 100.0 / 79.5 / 71.1 |
-| d1.2                    |   86.7 / 18.3 / 52.7 | 91.7 / 31.0 / 28.1 |      88.9 / 30.8 / 14.5 |          100.0 / 37.3 / 41.4 | 100.0 / 61.4 / 36.8 |
-| Decision-1.1            |   96.6 / 39.4 / 69.0 | 91.7 / 31.0 / 44.5 |      80.0 / 46.2 / 39.3 |          100.0 / 53.7 / 64.7 |  97.2 / 79.5 / 65.8 |
-| Clef                    |   73.8 / 43.7 / 59.7 | 92.9 / 36.6 / 55.5 |     100.0 / 30.8 / 34.1 |          100.0 / 40.3 / 56.4 | 100.0 / 27.3 / 55.3 |
-| Decision-1              |   81.8 / 50.7 / 75.2 | 91.9 / 47.9 / 66.4 |      58.6 / 65.4 / 48.0 |           95.7 / 65.7 / 75.9 |  96.0 / 54.5 / 65.8 |
-| GPT-6 Luna Decisions    |   88.2 / 21.1 / 72.9 | 86.4 / 26.8 / 63.3 |      76.9 / 38.5 / 38.7 |          100.0 / 32.8 / 66.9 | 100.0 / 75.0 / 78.9 |
+<!-- domains:start -->
 
-- **Precision is usually achievable; recall is not.** Most cells clear 90% precision, and finance precision is 95% or better for every model. No model exceeds 55% recall on Wikipedia or science. On contracts only Jev 1.16 (69.2%, at 85.7% precision), Decision-1 (65.4%, at 58.6% precision), Clef 2 (61.5%, at 100% precision), SubQ Snap 1.3 (57.7%, at 93.8% precision) and Gemini Decision 2 (57.7%, at 78.9% precision) do; Clef 2 is also the only model above 85% clear-negative coverage on contracts.
+| Model                    | Wikipedia (VitaminC) |  Science (SciFact) | Contracts (ContractNLI) | Business-adjacent (MultiNLI) |   Finance (FinDVer) |
+| ------------------------ | -------------------: | -----------------: | ----------------------: | ---------------------------: | ------------------: |
+| HeyGen Decision 1 Turbo  |   92.3 / 50.7 / 77.5 | 92.6 / 35.2 / 45.3 |      90.5 / 73.1 / 66.5 |           98.0 / 73.1 / 62.4 | 100.0 / 84.1 / 71.1 |
+| GLiDE 27B                |   97.1 / 47.9 / 85.3 | 93.3 / 39.4 / 78.9 |      93.3 / 53.8 / 71.1 |           97.7 / 62.7 / 82.7 | 100.0 / 90.9 / 81.6 |
+| d1.3-ultra               |   96.9 / 43.7 / 69.8 | 93.3 / 39.4 / 61.7 |     100.0 / 50.0 / 71.1 |           97.4 / 55.2 / 63.2 | 100.0 / 86.4 / 71.1 |
+| drex-max-finance         |   90.2 / 52.1 / 79.1 | 93.5 / 40.8 / 48.4 |     100.0 / 46.2 / 61.8 |           94.5 / 77.6 / 65.4 | 100.0 / 88.6 / 84.2 |
+| HeyGen Decision 1        |   89.5 / 47.9 / 78.3 | 92.3 / 33.8 / 48.4 |      91.3 / 80.8 / 65.9 |           98.1 / 76.1 / 66.9 | 100.0 / 88.6 / 73.7 |
+| d1.3                     |  100.0 / 33.8 / 78.3 | 96.0 / 33.8 / 52.3 |     100.0 / 53.8 / 65.9 |           96.8 / 44.8 / 63.9 | 100.0 / 79.5 / 76.3 |
+| Pplx Decider v1.2        |   94.6 / 49.3 / 79.8 | 93.9 / 43.7 / 53.9 |      93.3 / 53.8 / 54.9 |           97.8 / 67.2 / 60.2 | 100.0 / 86.4 / 81.6 |
+| Clef 2                   |   83.3 / 49.3 / 73.6 | 91.7 / 46.5 / 56.2 |     100.0 / 61.5 / 90.2 |           94.5 / 77.6 / 75.9 | 100.0 / 52.3 / 60.5 |
+| Mammoth 1                |   88.2 / 42.3 / 80.6 | 96.8 / 42.3 / 62.5 |     100.0 / 53.8 / 70.5 |          100.0 / 65.7 / 73.7 |  97.7 / 95.5 / 65.8 |
+| drex-max-v1.2            |   96.9 / 43.7 / 76.7 | 92.3 / 33.8 / 26.6 |     100.0 / 34.6 / 38.7 |          100.0 / 62.7 / 57.1 | 100.0 / 86.4 / 73.7 |
+| Pplx Decider v1.3        |  100.0 / 38.0 / 74.4 | 91.7 / 31.0 / 52.3 |      92.3 / 46.2 / 55.5 |          100.0 / 52.2 / 69.9 | 100.0 / 88.6 / 68.4 |
+| drex-max-v2              |   97.1 / 46.5 / 79.1 | 92.3 / 33.8 / 43.8 |     100.0 / 46.2 / 49.7 |           97.9 / 68.7 / 63.9 | 100.0 / 88.6 / 78.9 |
+| drex-max-v1.1            |  100.0 / 40.8 / 77.5 | 92.0 / 32.4 / 27.3 |     100.0 / 38.5 / 35.3 |          100.0 / 58.2 / 59.4 | 100.0 / 86.4 / 71.1 |
+| Groundhog 1              |   91.4 / 45.1 / 82.9 | 95.2 / 56.3 / 78.1 |      86.7 / 50.0 / 80.3 |          100.0 / 73.1 / 75.9 |  97.1 / 77.3 / 81.6 |
+| Gemini Decision 2        |   93.8 / 21.1 / 79.8 | 93.9 / 43.7 / 69.5 |      78.9 / 57.7 / 67.1 |          100.0 / 49.3 / 72.9 |  95.3 / 93.2 / 63.2 |
+| Morph Reflex             |   90.2 / 52.1 / 75.2 | 93.8 / 42.3 / 33.6 |      92.9 / 50.0 / 58.4 |           98.1 / 76.1 / 65.4 | 100.0 / 75.0 / 71.1 |
+| Nemotron 3.5 Decision 8B |   82.2 / 52.1 / 81.4 | 92.9 / 54.9 / 73.4 |      78.6 / 42.3 / 74.0 |           94.3 / 74.6 / 83.5 |  97.4 / 84.1 / 94.7 |
+| Jev 1.14                 |   90.3 / 39.4 / 79.1 | 94.6 / 49.3 / 82.0 |      86.7 / 50.0 / 64.2 |          100.0 / 58.2 / 81.2 | 100.0 / 81.8 / 71.1 |
+| Jev 1.16                 |   96.6 / 39.4 / 86.0 | 92.6 / 35.2 / 86.7 |      85.7 / 69.2 / 76.3 |           97.6 / 59.7 / 86.5 |  97.6 / 90.9 / 78.9 |
+| SubQ Snap 1.3            |   94.6 / 49.3 / 81.4 | 93.1 / 38.0 / 68.8 |      93.8 / 57.7 / 72.3 |           95.7 / 65.7 / 85.0 | 100.0 / 90.9 / 76.3 |
+| Elephant 1               |   94.1 / 45.1 / 72.9 | 93.9 / 43.7 / 57.0 |      84.2 / 61.5 / 72.3 |          100.0 / 71.6 / 77.4 | 100.0 / 75.0 / 47.4 |
+| drex-max                 |   97.4 / 53.5 / 82.2 | 93.1 / 38.0 / 57.0 |      87.5 / 53.8 / 54.3 |           97.7 / 64.2 / 75.9 | 100.0 / 84.1 / 89.5 |
+| Pplx Decider Flash v1.3  |   93.9 / 43.7 / 72.1 | 93.1 / 38.0 / 39.1 |     100.0 / 38.5 / 34.1 |          100.0 / 61.2 / 62.4 | 100.0 / 54.5 / 84.2 |
+| Pplx Decider Flash v1.2  |   85.4 / 49.3 / 64.3 | 93.1 / 38.0 / 21.1 |     100.0 / 26.9 / 26.6 |           97.6 / 61.2 / 50.4 | 100.0 / 56.8 / 76.3 |
+| Clef Omni                |   65.6 / 29.6 / 58.1 | 94.7 / 50.7 / 59.4 |      92.9 / 50.0 / 47.4 |           97.4 / 55.2 / 52.6 | 100.0 / 18.2 / 76.3 |
+| drex-v1.5                |   80.9 / 53.5 / 78.3 | 90.0 / 50.7 / 87.5 |      81.8 / 34.6 / 71.7 |           97.3 / 53.7 / 84.2 | 100.0 / 68.2 / 89.5 |
+| drex-v2.0                |   83.3 / 42.3 / 51.2 | 92.9 / 36.6 / 34.4 |      88.9 / 30.8 / 37.0 |          100.0 / 52.2 / 49.6 | 100.0 / 38.6 / 60.5 |
+| Span-02                  |   83.3 / 49.3 / 82.9 | 95.1 / 54.9 / 79.7 |      89.5 / 65.4 / 79.2 |           97.9 / 68.7 / 82.7 | 100.0 / 68.2 / 86.8 |
+| Gemini Decision 1        |   80.6 / 40.8 / 61.2 | 95.1 / 54.9 / 64.8 |      82.4 / 53.8 / 56.6 |           95.3 / 61.2 / 60.9 |  97.4 / 86.4 / 81.6 |
+| d1.2-ultra               |  100.0 / 18.3 / 56.6 | 94.4 / 23.9 / 44.5 |     100.0 / 34.6 / 26.6 |          100.0 / 32.8 / 53.4 | 100.0 / 79.5 / 71.1 |
+| d1.2                     |   86.7 / 18.3 / 52.7 | 91.7 / 31.0 / 28.1 |      88.9 / 30.8 / 14.5 |          100.0 / 37.3 / 41.4 | 100.0 / 61.4 / 36.8 |
+| Decision-1.1             |   96.6 / 39.4 / 69.0 | 91.7 / 31.0 / 44.5 |      80.0 / 46.2 / 39.3 |          100.0 / 53.7 / 64.7 |  97.2 / 79.5 / 65.8 |
+| Clef                     |   73.8 / 43.7 / 59.7 | 92.9 / 36.6 / 55.5 |     100.0 / 30.8 / 34.1 |          100.0 / 40.3 / 56.4 | 100.0 / 27.3 / 55.3 |
+| Decision-1               |   81.8 / 50.7 / 75.2 | 91.9 / 47.9 / 66.4 |      58.6 / 65.4 / 48.0 |           95.7 / 65.7 / 75.9 |  96.0 / 54.5 / 65.8 |
+| Clef Flash               |   66.7 / 16.9 / 29.5 | 93.9 / 43.7 / 22.7 |     100.0 / 34.6 / 15.0 |          100.0 / 46.3 / 41.4 | 100.0 / 25.0 / 36.8 |
+| GPT-6 Luna Decisions     |   88.2 / 21.1 / 72.9 | 86.4 / 26.8 / 63.3 |      76.9 / 38.5 / 38.7 |          100.0 / 32.8 / 66.9 | 100.0 / 75.0 / 78.9 |
+| Joey 1                   |   100.0 / 2.8 / 12.4 |  100.0 / 4.2 / 3.1 |       100.0 / 3.8 / 3.5 |            100.0 / 1.5 / 5.3 |   100.0 / 2.3 / 5.3 |
+| Solar Decide             |   93.8 / 21.1 / 66.7 | 93.3 / 19.7 / 85.2 |     100.0 / 26.9 / 70.5 |          100.0 / 19.4 / 86.5 | 100.0 / 38.6 / 36.8 |
+| Solar Decide Flash       |    77.8 / 9.9 / 22.5 | 100.0 / 2.8 / 86.7 |          — / 0.0 / 75.7 |           100.0 / 1.5 / 85.7 |      — / 0.0 / 21.1 |
+
+<!-- domains:end -->
+
+- **Precision is usually achievable; recall is not.** Most cells clear 90% precision, and finance precision is 95% or better for every model. No model exceeds 57% recall on Wikipedia or science. Contracts recall reaches 80.8% (HeyGen Decision 1, at 91.3% precision), and Clef 2 is the only model above 85% clear-negative coverage there.
 - **Finance is the easiest scorecard and the least representative.** Only 82 of 250 source pairs fit the 2 KiB evidence limit, so it measures short finance evidence.
 - **Contracts has 26 positives.** One pair moves recall by almost four points; treat close contract rankings as ties.
 
 Average precision per domain, which ignores the threshold:
 
-| Model                   | Wikipedia | Science | Contracts | Business-adjacent | Finance |
-| ----------------------- | --------: | ------: | --------: | ----------------: | ------: |
-| GLiDE 27B               |     0.885 |   0.931 |     0.910 |             0.964 |   0.981 |
-| d1.3-ultra              |     0.848 |   0.935 |     0.932 |             0.947 |   0.982 |
-| drex-max-finance        |     0.880 |   0.912 |     0.893 |             0.970 |   0.978 |
-| Pplx Decider v1.2       |     0.895 |   0.913 |     0.861 |             0.975 |   0.981 |
-| Clef 2                  |     0.820 |   0.930 |     0.939 |             0.966 |   0.963 |
-| drex-max-v2             |     0.883 |   0.907 |     0.862 |             0.975 |   0.983 |
-| Pplx Decider v1.3       |     0.876 |   0.917 |     0.880 |             0.959 |   0.979 |
-| drex-max-v1.1           |     0.890 |   0.893 |     0.839 |             0.980 |   0.986 |
-| Gemini Decision 2       |     0.813 |   0.947 |     0.817 |             0.946 |   0.982 |
-| Jev 1.14                |     0.806 |   0.926 |     0.739 |             0.966 |   0.977 |
-| Jev 1.16                |     0.776 |   0.908 |     0.814 |             0.926 |   0.975 |
-| SubQ Snap 1.3           |     0.887 |   0.883 |     0.869 |             0.958 |   0.985 |
-| drex-max                |     0.886 |   0.906 |     0.807 |             0.958 |   0.980 |
-| Pplx Decider Flash v1.3 |     0.856 |   0.869 |     0.828 |             0.959 |   0.982 |
-| Pplx Decider Flash v1.2 |     0.823 |   0.874 |     0.786 |             0.966 |   0.982 |
-| Clef Omni               |     0.688 |   0.936 |     0.886 |             0.966 |   0.949 |
-| drex-v1.5               |     0.792 |   0.884 |     0.757 |             0.946 |   0.977 |
-| drex-v2.0               |     0.763 |   0.873 |     0.770 |             0.963 |   0.979 |
-| Clef Flash              |     0.605 |   0.920 |     0.834 |             0.969 |   0.914 |
-| Gemini Decision 1       |     0.798 |   0.929 |     0.821 |             0.944 |   0.979 |
-| d1.2-ultra              |     0.839 |   0.902 |     0.818 |             0.910 |   0.988 |
-| d1.2                    |     0.786 |   0.901 |     0.806 |             0.958 |   0.981 |
-| Decision-1.1            |     0.868 |   0.860 |     0.689 |             0.966 |   0.966 |
-| Clef                    |     0.691 |   0.900 |     0.841 |             0.940 |   0.957 |
-| Decision-1              |     0.823 |   0.872 |     0.699 |             0.944 |   0.922 |
-| GPT-6 Luna Decisions    |     0.779 |   0.751 |     0.624 |             0.851 |   0.970 |
+<!-- domain-ranking:start -->
 
-Contracts and Wikipedia spread the field (0.62 to 0.94 and 0.61 to 0.90); business-adjacent text and finance barely do. Per-model archives hold AUROC, F1, Brier scores, false clears and paired intervals: [first nine models](eval/results/hosted-models-with-glide-2026-11-05/README.md), [five Nace models](eval/results/nace-2026-11-06/README.md), Gemini Decision 1 on the [880 pairs](eval/results/gemini-decision-1-archive-880-2026-11-11/README.md) and the [validation cohort](eval/results/gemini-decision-1-validation-688-2026-11-11/README.md), Pplx Decider v1.3 on the [880 pairs](eval/results/pplx-decider-v1.3-free-archive-880-2026-11-14/README.md) and the [validation cohort](eval/results/pplx-decider-v1.3-free-validation-688-2026-11-16/README.md), Flash v1.3 on the [880 pairs](eval/results/pplx-decider-flash-v1.3-free-archive-880-2026-11-15/README.md) and the [validation cohort](eval/results/pplx-decider-flash-v1.3-free-validation-688-2026-11-17/README.md), d1.2 on the [880 pairs](eval/results/liquid-d1.2-archive-880-2026-11-17/README.md) and the [validation cohort](eval/results/liquid-d1.2-validation-688-2026-11-17/README.md), d1.2-ultra on the [880 pairs](eval/results/liquid-d1.2-ultra-archive-880-2026-11-17/README.md) and the [validation cohort](eval/results/liquid-d1.2-ultra-validation-688-2026-11-17/README.md), Decision-1.1 on the [880 pairs](eval/results/microsoft-decision-1.1-archive-880-2026-11-22/README.md) and the [validation cohort](eval/results/microsoft-decision-1.1-validation-688-2026-11-22/README.md), Clef 2 on the [880 pairs](eval/results/clef-2-archive-880-2026-12-11/README.md) and the [validation cohort](eval/results/clef-2-validation-688-2026-12-11/README.md), drex-max-v2 on the [880 pairs](eval/results/drex-max-v2-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/drex-max-v2-validation-688-2026-12-14/README.md), SubQ Snap 1.3 on the [880 pairs](eval/results/subq-snap-1.3-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/subq-snap-1.3-validation-688-2026-12-14/README.md), d1.3-ultra on the [880 pairs](eval/results/liquid-d1.3-ultra-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/liquid-d1.3-ultra-validation-688-2026-12-14/README.md), Gemini Decision 2 on the [880 pairs](eval/results/gemini-decision-2-archive-880-2026-12-15/README.md) and the [validation cohort](eval/results/gemini-decision-2-validation-688-2026-12-15/README.md), and Jev 1.16 on the [880 pairs](eval/results/jev-1.16.0-archive-880-2026-12-16/README.md) and the [validation cohort](eval/results/jev-1.16.0-validation-688-2026-12-16/README.md).
+| Model                    | Wikipedia | Science | Contracts | Business-adjacent | Finance |
+| ------------------------ | --------: | ------: | --------: | ----------------: | ------: |
+| HeyGen Decision 1 Turbo  |     0.847 |   0.929 |     0.939 |             0.981 |   0.989 |
+| GLiDE 27B                |     0.885 |   0.931 |     0.910 |             0.964 |   0.981 |
+| d1.3-ultra               |     0.848 |   0.935 |     0.932 |             0.947 |   0.982 |
+| drex-max-finance         |     0.880 |   0.912 |     0.893 |             0.970 |   0.978 |
+| HeyGen Decision 1        |     0.834 |   0.923 |     0.912 |             0.976 |   0.985 |
+| d1.3                     |     0.861 |   0.943 |     0.913 |             0.933 |   0.981 |
+| Pplx Decider v1.2        |     0.895 |   0.913 |     0.861 |             0.975 |   0.981 |
+| Clef 2                   |     0.820 |   0.930 |     0.939 |             0.966 |   0.963 |
+| Mammoth 1                |     0.845 |   0.941 |     0.902 |             0.951 |   0.979 |
+| drex-max-v1.2            |     0.887 |   0.897 |     0.869 |             0.974 |   0.984 |
+| Pplx Decider v1.3        |     0.876 |   0.917 |     0.880 |             0.959 |   0.979 |
+| drex-max-v2              |     0.883 |   0.907 |     0.862 |             0.975 |   0.983 |
+| drex-max-v1.1            |     0.890 |   0.893 |     0.839 |             0.980 |   0.986 |
+| Groundhog 1              |     0.854 |   0.915 |     0.840 |             0.980 |   0.967 |
+| Gemini Decision 2        |     0.813 |   0.947 |     0.817 |             0.946 |   0.982 |
+| Morph Reflex             |     0.846 |   0.890 |     0.786 |             0.972 |   0.977 |
+| Nemotron 3.5 Decision 8B |     0.796 |   0.922 |     0.809 |             0.947 |   0.975 |
+| Jev 1.14                 |     0.806 |   0.926 |     0.739 |             0.966 |   0.977 |
+| Jev 1.16                 |     0.776 |   0.908 |     0.814 |             0.926 |   0.975 |
+| SubQ Snap 1.3            |     0.887 |   0.883 |     0.869 |             0.958 |   0.985 |
+| Elephant 1               |     0.820 |   0.895 |     0.908 |             0.960 |   0.972 |
+| drex-max                 |     0.886 |   0.906 |     0.807 |             0.958 |   0.980 |
+| Pplx Decider Flash v1.3  |     0.856 |   0.869 |     0.828 |             0.959 |   0.982 |
+| Pplx Decider Flash v1.2  |     0.823 |   0.874 |     0.786 |             0.966 |   0.982 |
+| Clef Omni                |     0.688 |   0.936 |     0.886 |             0.966 |   0.949 |
+| drex-v1.5                |     0.792 |   0.884 |     0.757 |             0.946 |   0.977 |
+| drex-v2.0                |     0.763 |   0.873 |     0.770 |             0.963 |   0.979 |
+| Span-02                  |     0.810 |   0.891 |     0.869 |             0.957 |   0.947 |
+| Gemini Decision 1        |     0.798 |   0.929 |     0.821 |             0.944 |   0.979 |
+| d1.2-ultra               |     0.839 |   0.902 |     0.818 |             0.910 |   0.988 |
+| d1.2                     |     0.786 |   0.901 |     0.806 |             0.958 |   0.981 |
+| Decision-1.1             |     0.868 |   0.860 |     0.689 |             0.966 |   0.966 |
+| Clef                     |     0.691 |   0.900 |     0.841 |             0.940 |   0.957 |
+| Decision-1               |     0.823 |   0.872 |     0.699 |             0.944 |   0.922 |
+| Clef Flash               |     0.605 |   0.920 |     0.834 |             0.969 |   0.914 |
+| GPT-6 Luna Decisions     |     0.779 |   0.751 |     0.624 |             0.851 |   0.970 |
+| Joey 1                   |     0.650 |   0.633 |     0.866 |             0.730 |   0.903 |
+| Solar Decide             |     0.666 |   0.610 |     0.638 |             0.661 |   0.971 |
+| Solar Decide Flash       |     0.506 |   0.698 |     0.694 |             0.701 |   0.748 |
+
+<!-- domain-ranking:end -->
+
+Contracts and Wikipedia spread the leading models most; business-adjacent text and finance separate mainly the weakest models from the rest. Per-model archives hold AUROC, F1, Brier scores, false clears and paired intervals: [first nine models](eval/results/hosted-models-with-glide-2026-11-05/README.md), [five Nace models](eval/results/nace-2026-11-06/README.md), Gemini Decision 1 on the [880 pairs](eval/results/gemini-decision-1-archive-880-2026-11-11/README.md) and the [validation cohort](eval/results/gemini-decision-1-validation-688-2026-11-11/README.md), Pplx Decider v1.3 on the [880 pairs](eval/results/pplx-decider-v1.3-free-archive-880-2026-11-14/README.md) and the [validation cohort](eval/results/pplx-decider-v1.3-free-validation-688-2026-11-16/README.md), Flash v1.3 on the [880 pairs](eval/results/pplx-decider-flash-v1.3-free-archive-880-2026-11-15/README.md) and the [validation cohort](eval/results/pplx-decider-flash-v1.3-free-validation-688-2026-11-17/README.md), d1.2 on the [880 pairs](eval/results/liquid-d1.2-archive-880-2026-11-17/README.md) and the [validation cohort](eval/results/liquid-d1.2-validation-688-2026-11-17/README.md), d1.2-ultra on the [880 pairs](eval/results/liquid-d1.2-ultra-archive-880-2026-11-17/README.md) and the [validation cohort](eval/results/liquid-d1.2-ultra-validation-688-2026-11-17/README.md), Decision-1.1 on the [880 pairs](eval/results/microsoft-decision-1.1-archive-880-2026-11-22/README.md) and the [validation cohort](eval/results/microsoft-decision-1.1-validation-688-2026-11-22/README.md), Clef 2 on the [880 pairs](eval/results/clef-2-archive-880-2026-12-11/README.md) and the [validation cohort](eval/results/clef-2-validation-688-2026-12-11/README.md), drex-max-v2 on the [880 pairs](eval/results/drex-max-v2-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/drex-max-v2-validation-688-2026-12-14/README.md), SubQ Snap 1.3 on the [880 pairs](eval/results/subq-snap-1.3-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/subq-snap-1.3-validation-688-2026-12-14/README.md), d1.3-ultra on the [880 pairs](eval/results/liquid-d1.3-ultra-archive-880-2026-12-14/README.md) and the [validation cohort](eval/results/liquid-d1.3-ultra-validation-688-2026-12-14/README.md), Gemini Decision 2 on the [880 pairs](eval/results/gemini-decision-2-archive-880-2026-12-15/README.md) and the [validation cohort](eval/results/gemini-decision-2-validation-688-2026-12-15/README.md), and Jev 1.16 on the [880 pairs](eval/results/jev-1.16.0-archive-880-2026-12-16/README.md) and the [validation cohort](eval/results/jev-1.16.0-validation-688-2026-12-16/README.md).
 
 ## With model-specific thresholds
 
@@ -205,6 +250,7 @@ Benchmark coverage and the public API catalog are separate:
 | Cloudflare Clef 2 (`clef-2`)                  | December 11: the 880 public pairs and the 688 validation pairs                          | Selectable; replaced Clef                                               |
 | Cloudflare Clef                               | November 5 comparison; November 5–6 calibration                                         | Retired from the catalog December 11; no route                          |
 | Microsoft Decision-1                          | November 5 comparison; November 5–6 calibration                                         | Retired from the catalog November 22; no route                          |
+| Thirteen December models                      | December 16: the 880 public pairs and the 688 validation pairs                          | Evaluation-runner adapters only; no API/dashboard route                 |
 | DeBERTa NLI                                   | Earlier, separate baseline cohort                                                       | Offline evaluation comparator                                           |
 | GLiDE 0.4B, 0.8B, 2B and 9B                   | Pending; no measured results in this repository                                         | No service integration                                                  |
 
@@ -376,7 +422,34 @@ python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-
 python3 -B scripts/archive-measurement.py --verify eval/results/gemini-decision-2-validation-688-2026-12-15
 python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-archive-880-2026-12-16
 python3 -B scripts/archive-measurement.py --verify eval/results/jev-1.16.0-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v1.2-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/drex-max-v1.2-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/liquid-d1.3-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/nemotron-3.5-decision-8b-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/nemotron-3.5-decision-8b-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-mammoth-1-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-mammoth-1-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-groundhog-1-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-groundhog-1-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-elephant-1-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-elephant-1-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-joey-1-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/baseten-joey-1-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/upstage-solar-decide-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/upstage-solar-decide-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/upstage-solar-decide-flash-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/upstage-solar-decide-flash-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/heygen-decision-1-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/heygen-decision-1-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/heygen-decision-1-turbo-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/heygen-decision-1-turbo-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/morph-reflex-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/morph-reflex-validation-688-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/respan-span-02-archive-880-2026-12-16
+python3 -B scripts/archive-measurement.py --verify eval/results/respan-span-02-validation-688-2026-12-16
 python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-16
+python3 -B scripts/screen-models.py --verify eval/results/model-screen-2026-12-16b
 ```
 
 The first command verifies artifact hashes and execution-source snapshots, checks identical input identities, labels and text hashes across models, and independently recomputes confusion counts, precision, recall, F1, coverage, AUROC, average precision, Brier scores, latency percentiles, and reported input-token totals. It reads **redacted scoring rows**, not original claims or evidence. It makes no network or model calls.
@@ -421,6 +494,7 @@ pnpm exec node --env-file=.env --import tsx scripts/measure-model.ts \
 python3 -B scripts/archive-measurement.py --input eval/reports/gemini-decision-1-archive-880 \
   --out eval/results/gemini-decision-1-archive-880-YYYY-MM-DD
 python3 -B scripts/screen-models.py --out eval/results/model-screen-YYYY-MM-DD
+python3 -B scripts/results-tables.py eval/results/model-screen-YYYY-MM-DD && pnpm format
 ```
 
 The runner refuses to start if a cohort input or any shared kernel, prompt, transport or scoring file differs from the hashes recorded for the cohort. It runs an eight-pair synthetic integration probe before spending on the cohort and stops on an account or rate rejection. The archiver reuses the redacted pairs already committed for the cohort after checking the measured text hashes, so no pair text enters a new archive. A re-run under the same model ID replaces that model's earlier rows in the next screen; a new version under a new ID is screened beside the old one. Each screen keeps its own snapshot of the cohort list, so earlier screens stay verifiable.
@@ -814,6 +888,12 @@ Google's Gemini Decision 2 appeared on OpenRouter on December 15 and was measure
 TypeSafe announced Jev 1.16 behind the `jev-preview` alias. The versioned ID `jev-1.16.0` is directly addressable, so it was measured through a new evaluation-only route (`eval/typesafe-candidates.ts`) that requires every response to report that exact ID; the floating alias was not measured. Both cohorts ran the same day, one sequential pass each (1,568 scored calls plus 16 synthetic probe calls, no errors, no retries or pacing). It is faster than 1.14, ties it on ranking on the 880 pairs, ranks marginally lower on validation and clears more true contradictions at the shipped cutoff in both. A new [screen](eval/results/model-screen-2026-12-16/README.md) adds it as the twenty-sixth model, viable; no other model's status changed. The API stays on 1.14.
 
 Jev 1.14 was re-run the same day as a control, on both cohorts (1,568 scored calls, no errors; archives `jev-1.14.0-control-*-2026-12-16`). The control is not a screen source, so 1.14's published row is unchanged. The [write-up](docs/evaluations/jev-1.16-2026-12-16.md) compares the two same-day runs and reports the same versions on the admission evaluation.
+
+### December 16: thirteen more models
+
+A survey of OpenRouter, provider model lists and the Artificial Analysis Decision Index found a number of callable decision models this study had not measured. Thirteen were measured the same day on both cohorts (20,384 scored calls, plus synthetic probes): drex-max-v1.2; Liquid d1.3; NVIDIA Nemotron 3.5 Decision 8B; Baseten Mammoth 1, Groundhog 1, Elephant 1 and Joey 1; Upstage Solar Decide and Solar Decide Flash; HeyGen Decision 1 and Decision 1 Turbo; Morph Reflex; and Respan Span-02. Runs were sequential within an upstream provider and parallel across providers. drex-max-v1.2's first run stopped on a rate rejection and is not archived; the measured result is a fresh run with 650 ms pacing between call starts, outside measured latency.
+
+The [new screen](eval/results/model-screen-2026-12-16b/README.md) covers 39 models: 19 viable, 8 deprioritized and 12 screened out. `baseten/bison-1` returned HTTP 429 on its integration probe for the third time and remains unmeasured. `antdigital/lingdt-decision-fast-1.0:free` is registered but not yet run, because its daily request cap does not fit both cohorts in one day.
 
 ## Evidence, limitations, and data terms
 
