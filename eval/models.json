@@ -28,7 +28,6 @@
       "keyEnv": "TYPESAFE_API_KEY",
       "reports": "jev-1.16.0"
     },
-
     {
       "id": "clef",
       "name": "Clef",
@@ -69,7 +68,6 @@
       "keyEnv": "CLOUDFLARE_API_TOKEN",
       "reports": "clef-omni"
     },
-
     {
       "id": "gpt-6-luna",
       "name": "GPT-6 Luna Decisions",
@@ -80,7 +78,6 @@
       "keyEnv": "OPENAI_API_KEY",
       "reports": "gpt-6-luna"
     },
-
     {
       "id": "microsoft/microsoft-decision-1",
       "name": "Decision-1",
@@ -89,7 +86,9 @@
       "protocol": "systemone",
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
-      "openrouter": { "providerId": "openrouter-microsoft" }
+      "openrouter": {
+        "providerId": "openrouter-microsoft"
+      }
     },
     {
       "id": "microsoft/microsoft-decision-1.1",
@@ -100,9 +99,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "microsoft/microsoft-decision-1.1-20261117",
-      "openrouter": { "providerId": "openrouter-microsoft" }
+      "openrouter": {
+        "providerId": "openrouter-microsoft"
+      }
     },
-
     {
       "id": "perplexity/pplx-decider-v1.2",
       "name": "Pplx Decider v1.2",
@@ -112,7 +112,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "perplexity/pplx-decider-v1.2-20261016",
-      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+      "openrouter": {
+        "providerId": "openrouter-perplexity",
+        "only": ["Perplexity"]
+      }
     },
     {
       "id": "perplexity/pplx-decider-flash-v1.2",
@@ -123,7 +126,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "perplexity/pplx-decider-flash-v1.2-20261016",
-      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+      "openrouter": {
+        "providerId": "openrouter-perplexity",
+        "only": ["Perplexity"]
+      }
     },
     {
       "id": "perplexity/pplx-decider-v1.3:free",
@@ -134,7 +140,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "perplexity/pplx-decider-v1.3-20261112",
-      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+      "openrouter": {
+        "providerId": "openrouter-perplexity",
+        "only": ["Perplexity"]
+      }
     },
     {
       "id": "perplexity/pplx-decider-flash-v1.3:free",
@@ -145,9 +154,11 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "perplexity/pplx-decider-flash-v1.3-20261112",
-      "openrouter": { "providerId": "openrouter-perplexity", "only": ["Perplexity"] }
+      "openrouter": {
+        "providerId": "openrouter-perplexity",
+        "only": ["Perplexity"]
+      }
     },
-
     {
       "id": "google/gemini-decision-1",
       "name": "Gemini Decision 1",
@@ -157,7 +168,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "google/gemini-decision-1-20261111",
-      "openrouter": { "providerId": "openrouter-google", "only": ["Google AI Studio"] }
+      "openrouter": {
+        "providerId": "openrouter-google",
+        "only": ["Google AI Studio"]
+      }
     },
     {
       "id": "google/gemini-decision-2",
@@ -168,9 +182,11 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "google/gemini-decision-2-20261215",
-      "openrouter": { "providerId": "openrouter-google", "only": ["Google AI Studio"] }
+      "openrouter": {
+        "providerId": "openrouter-google",
+        "only": ["Google AI Studio"]
+      }
     },
-
     {
       "id": "liquid/d1.2",
       "name": "d1.2",
@@ -180,7 +196,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "liquid/d1.2-20261116",
-      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+      "openrouter": {
+        "providerId": "openrouter-liquid",
+        "only": ["Liquid"]
+      }
     },
     {
       "id": "liquid/d1.2-ultra",
@@ -191,7 +210,10 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "liquid/d1.2-ultra-20261116",
-      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+      "openrouter": {
+        "providerId": "openrouter-liquid",
+        "only": ["Liquid"]
+      }
     },
     {
       "id": "liquid/d1.3-ultra",
@@ -202,9 +224,11 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "liquid/d1.3-ultra-20261130",
-      "openrouter": { "providerId": "openrouter-liquid", "only": ["Liquid"] }
+      "openrouter": {
+        "providerId": "openrouter-liquid",
+        "only": ["Liquid"]
+      }
     },
-
     {
       "id": "baseten/bison-1",
       "name": "Bison 1",
@@ -214,9 +238,11 @@
       "url": "https://openrouter.ai/api/alpha/decisions",
       "keyEnv": "OPENROUTER_API_KEY",
       "reports": "baseten/bison-1-20261120",
-      "openrouter": { "providerId": "openrouter-baseten", "only": ["BaseTen"] }
+      "openrouter": {
+        "providerId": "openrouter-baseten",
+        "only": ["BaseTen"]
+      }
     },
-
     {
       "id": "drex-v1.5",
       "name": "drex-v1.5",
@@ -268,6 +294,16 @@
       "reports": "drex-max-finance"
     },
     {
+      "id": "drex-max-v1.2",
+      "name": "drex-max-v1.2",
+      "status": "current",
+      "backend": "nace",
+      "protocol": "systemone",
+      "url": "https://console.nace.ai/v1/systemone",
+      "keyEnv": "NACE_API_KEY",
+      "reports": "drex-max-v1.2"
+    },
+    {
       "id": "drex-max-v2",
       "name": "drex-max-v2",
       "status": "current",
@@ -277,7 +313,6 @@
       "keyEnv": "NACE_API_KEY",
       "reports": "drex-max-v2"
     },
-
     {
       "id": "subq-snap-1.3",
       "name": "SubQ Snap 1.3",
@@ -288,7 +323,6 @@
       "keyEnv": "SUBQ_API_KEY",
       "reports": "subq-snap-1.3"
     },
-
     {
       "id": "fastino/GLiDE",
       "name": "GLiDE 27B",
@@ -297,6 +331,188 @@
       "protocol": "systemone",
       "url": "https://api.fastino.ai/v1/systemone",
       "keyEnv": "FASTINO_API_KEY"
+    },
+    {
+      "id": "liquid/d1.3",
+      "name": "d1.3",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "liquid/d1.3-20261210",
+      "openrouter": {
+        "providerId": "openrouter-liquid",
+        "only": ["Liquid"]
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-decision-8b",
+      "name": "Nemotron 3.5 Decision 8B",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "nvidia/nemotron-3.5-decision-8b-20261208",
+      "openrouter": {
+        "providerId": "openrouter-deepinfra",
+        "only": ["DeepInfra"]
+      }
+    },
+    {
+      "id": "baseten/mammoth-1",
+      "name": "Mammoth 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "baseten/mammoth-1-20261021",
+      "openrouter": {
+        "providerId": "openrouter-baseten",
+        "only": ["BaseTen"]
+      }
+    },
+    {
+      "id": "baseten/groundhog-1",
+      "name": "Groundhog 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "baseten/groundhog-1-20261120",
+      "openrouter": {
+        "providerId": "openrouter-baseten",
+        "only": ["BaseTen"]
+      }
+    },
+    {
+      "id": "baseten/elephant-1",
+      "name": "Elephant 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "baseten/elephant-1-20261021",
+      "openrouter": {
+        "providerId": "openrouter-baseten",
+        "only": ["BaseTen"]
+      }
+    },
+    {
+      "id": "baseten/joey-1",
+      "name": "Joey 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "baseten/joey-1-20261029",
+      "openrouter": {
+        "providerId": "openrouter-baseten",
+        "only": ["BaseTen"]
+      }
+    },
+    {
+      "id": "upstage/solar-decide",
+      "name": "Solar Decide",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "upstage/solar-decide-20260928",
+      "openrouter": {
+        "providerId": "openrouter-upstage",
+        "only": ["Upstage"]
+      }
+    },
+    {
+      "id": "upstage/solar-decide-flash",
+      "name": "Solar Decide Flash",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "upstage/solar-decide-flash-20261008",
+      "openrouter": {
+        "providerId": "openrouter-upstage",
+        "only": ["Upstage"]
+      }
+    },
+    {
+      "id": "heygen/heygen-decision-1",
+      "name": "HeyGen Decision 1",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "heygen/heygen-decision-1-20261112",
+      "openrouter": {
+        "providerId": "openrouter-heygen",
+        "only": ["HeyGen"]
+      }
+    },
+    {
+      "id": "heygen/heygen-decision-1-turbo",
+      "name": "HeyGen Decision 1 Turbo",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "heygen/heygen-decision-1-turbo-20261112",
+      "openrouter": {
+        "providerId": "openrouter-heygen",
+        "only": ["HeyGen"]
+      }
+    },
+    {
+      "id": "morph/reflex",
+      "name": "Morph Reflex",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "morph/reflex-20261103",
+      "openrouter": {
+        "providerId": "openrouter-morph",
+        "only": ["Morph"]
+      }
+    },
+    {
+      "id": "respan/span-02",
+      "name": "Span-02",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "respan/span-02-20261015",
+      "openrouter": {
+        "providerId": "openrouter-respan",
+        "only": ["Respan"]
+      }
+    },
+    {
+      "id": "antdigital/lingdt-decision-fast-1.0:free",
+      "name": "LingDT Decision Fast 1.0 (free)",
+      "status": "current",
+      "backend": "openrouter-candidate",
+      "protocol": "systemone",
+      "url": "https://openrouter.ai/api/alpha/decisions",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reports": "antdigital/lingdt-decision-fast-1.0-20261126",
+      "openrouter": {
+        "providerId": "openrouter-ant-digital",
+        "only": ["Ant Digital"]
+      }
     }
   ]
 }
